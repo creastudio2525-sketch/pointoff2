@@ -4,6 +4,10 @@ LandXMLの設計面とLAS点群を比較し、出来形ヒートマップの確�
 
 ## 起動
 
+公開サイト：**https://creastudio2525-sketch.github.io/pointoff2/**
+
+PC版ChromeまたはEdgeで上記URLを開いて使用できます。GitHubのリポジトリ画面はソースコードの閲覧用です。
+
 `pointoff/index.html` をPC版ChromeまたはEdgeで開いてください。ローカルサーバーを使う場合は、プロジェクトのルートで次を実行します。
 
 ```powershell
@@ -55,3 +59,7 @@ node --max-old-space-size=256 tests/300m.mjs
 ローカルサーバーを起動後、`/tests/cases.html` でケース別保存を含むブラウザー試験、`/tests/storage.html` でIndexedDBの集計試験を実行できます。保存ダイアログと書込先は試験用の模擬実装を使用します。
 
 `tests/sample.las` と `tests/sample.xml` は合成の検証用データです。
+
+## 公開設定
+
+GitHub Pagesで `main` ブランチのルートを公開します。ルートの `index.html` からアプリの `pointoff/` へ移動し、`.nojekyll` によりファイルをそのまま配信します。

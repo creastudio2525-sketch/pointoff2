@@ -1,0 +1,2667 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Pointoff 1031-r14</title>
+<style>/* ==============================
+   ベース
+============================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: #101624;
+  background: radial-gradient(circle at top, #e3f2fd 0, #0b1020 55%, #02040a 100%);
+  min-height: 100vh;
+}
+
+/* 背景＋センター配置 */
+.app-bg {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  padding: 16px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 1200px;
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.9),
+    rgba(12, 83, 177, 0.9)
+  );
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5);
+  padding: 16px 20px 14px;
+  backdrop-filter: blur(18px);
+  color: #e3f2fd;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==============================
+   ヘッダー
+============================== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.app-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 30% 20%, #ffffff, #1e88e5);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 10px 20px rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  color: #0b1020;
+}
+
+.logo-text h1 {
+  font-size: 22px;
+  margin: 0;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.logo-sub {
+  font-size: 18px;
+  opacity: 0.9;
+  font-weight: 300;
+}
+
+.logo-caption {
+  margin: 2px 0 0;
+  font-size: 12px;
+  opacity: 0.78;
+}
+
+.app-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: rgba(21, 101, 192, 0.35);
+  border: 1px solid rgba(144, 202, 249, 0.7);
+  color: #e3f2fd;
+}
+
+/* ==============================
+   カード（ガラスUI）
+============================== */
+.card {
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  margin-bottom: 12px;
+}
+
+.glass {
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 55%)
+      border-box,
+    linear-gradient(
+      to bottom right,
+      rgba(13, 71, 161, 0.7),
+      rgba(13, 27, 60, 0.95)
+    )
+      border-box;
+  border: 1px solid rgba(187, 222, 251, 0.2);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* 上段カードを横並び */
+.card-row-main {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr 1.1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* タイトル */
+.card-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #e3f2fd;
+}
+
+.card-icon {
+  font-size: 18px;
+}
+
+/* ==============================
+   フォーム
+============================== */
+.field {
+  margin-bottom: 10px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: #bbdefb;
+}
+
+input[type="file"],
+input[type="number"] {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(144, 202, 249, 0.6);
+  background: rgba(3, 13, 29, 0.7);
+  color: #e3f2fd;
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+input[type="file"] {
+  padding-block: 6px;
+}
+
+input[type="file"]::file-selector-button {
+  padding: 5px 10px;
+  margin-right: 8px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+  color: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+input[type="number"]:focus,
+input[type="file"]:focus {
+  border-color: #90caf9;
+  box-shadow: 0 0 0 1px rgba(144, 202, 249, 0.4);
+  background: rgba(6, 18, 40, 0.9);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.hint-text {
+  font-size: 11px;
+  margin: 4px 0 0;
+  color: #b3e5fc;
+  opacity: 0.82;
+}
+
+/* ==============================
+   ボタン
+============================== */
+.btn-primary {
+  width: 100%;
+  padding: 9px 0;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+  color: #e3f2fd;
+  box-shadow: 0 10px 22px rgba(13, 71, 161, 0.7);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s ease;
+}
+
+.btn-primary.slim {
+  width: auto;
+  padding-inline: 20px;
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 5px 16px rgba(13, 71, 161, 0.9);
+  filter: brightness(0.96);
+}
+
+.btn-outline {
+  padding: 7px 0;
+  border-radius: 999px;
+  border: 1px solid rgba(144, 202, 249, 0.7);
+  background: transparent;
+  color: #e3f2fd;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.12s, transform 0.08s, box-shadow 0.12s;
+}
+
+.btn-outline:hover {
+  background: rgba(13, 71, 161, 0.45);
+  box-shadow: 0 6px 14px rgba(2, 119, 189, 0.6);
+}
+
+.btn-ghost {
+  padding: 7px 0;
+  border-radius: 999px;
+  border: 1px solid rgba(144, 202, 249, 0.3);
+  background: rgba(3, 12, 25, 0.7);
+  color: #bbdefb;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.12s, color 0.12s, border 0.12s;
+}
+
+.btn-ghost:hover {
+  background: rgba(21, 101, 192, 0.75);
+  color: #e3f2fd;
+  border-color: rgba(144, 202, 249, 0.9);
+}
+
+.full {
+  width: 100%;
+  margin-top: 4px;
+}
+
+/* ==============================
+   円形プログレス
+============================== */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.progress-ring {
+  width: 72px;
+  height: 72px;
+}
+
+.progress-ring .bg {
+  fill: none;
+  stroke: rgba(144, 202, 249, 0.18);
+  stroke-width: 8;
+}
+
+.progress-ring .bar {
+  fill: none;
+  stroke: #42a5f5;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.15s linear;
+}
+
+.progress-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.progress-label {
+  font-size: 13px;
+  opacity: 0.82;
+}
+
+.progress-percent {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* ==============================
+   結果
+============================== */
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.result-box {
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px solid rgba(187, 222, 251, 0.2);
+  background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.1), transparent 50%),
+    rgba(2, 12, 28, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(13, 71, 161, 0.35);
+}
+
+.result-box.high {
+  box-shadow: inset 0 0 0 1px rgba(244, 67, 54, 0.45);
+}
+
+.result-box.low {
+  box-shadow: inset 0 0 0 1px rgba(255, 160, 0, 0.5);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.result-header h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.tag-high {
+  border-color: rgba(244, 67, 54, 0.8);
+  color: #ffccbc;
+}
+
+.tag-ok {
+  border-color: rgba(76, 175, 80, 0.8);
+  color: #c8e6c9;
+}
+
+.tag-low {
+  border-color: rgba(255, 160, 0, 0.9);
+  color: #ffe0b2;
+}
+
+.result-number {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.stat-number {
+  font-size: 30px;
+  font-weight: 800;
+  color: #e3f2fd;
+}
+
+.stat-number-small {
+  font-size: 22px;
+  font-weight: 700;
+  color: #e3f2fd;
+}
+
+.stat-unit {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.result-caption {
+  font-size: 12px;
+  margin: 4px 0 6px;
+  color: #b3e5fc;
+  opacity: 0.9;
+}
+
+/* 調整レンジ */
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.range-row input[type="number"] {
+  font-size: 13px;
+}
+
+.range-wave {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* フッター部の差表示 */
+.result-footer {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.diff-panel {
+  display: flex;
+  gap: 14px;
+}
+
+.diff-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+
+.diff-label {
+  color: #bbdefb;
+}
+
+.diff-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+/* ==============================
+   比率円グラフ
+============================== */
+.chart-section {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(187, 222, 251, 0.3);
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4px;
+}
+
+.chart-header h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.chart-note {
+  font-size: 11px;
+  color: #bbdefb;
+  opacity: 0.85;
+}
+
+.chart-body {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+}
+
+.legend-high {
+  background: #ef5350; /* 赤：高いNG */
+}
+
+.legend-ok {
+  background: #66bb6a; /* 緑：OK */
+}
+
+.legend-low {
+  background: #42a5f5; /* 青：低いNG */
+}
+
+/* ==============================
+   ログ
+============================== */
+.log {
+  background: rgba(1, 6, 16, 0.9);
+  border-radius: 10px;
+  border: 1px solid rgba(100, 181, 246, 0.6);
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  max-height: 150px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  color: #e3f2fd;
+}
+
+/* ==============================
+   トースト
+============================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: rgba(0, 0, 0, 0.82);
+  color: white;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 9999;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ==============================
+   フッター
+============================== */
+.app-footer {
+  margin-top: 4px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(187, 222, 251, 0.2);
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  opacity: 0.8;
+}
+
+.footer-divider {
+  padding: 0 8px;
+}
+
+[hidden] { display: none !important; }
+.error-notice { display: flex; justify-content: space-between; gap: 16px; padding: 16px; margin-bottom: 16px; border: 2px solid #ff6b6b; border-radius: 12px; background: #460f16; color: #fff; }
+.error-notice p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.error-notice button { align-self: flex-start; flex-shrink: 0; color: white; background: #70232c; border: 1px solid #ffaaaa; border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+.viewer-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 10px; }
+.viewer-toolbar label { display: flex; align-items: center; gap: 6px; margin: 0; }
+.viewer-toolbar button { padding: 6px 14px; }
+.viewer-toolbar input[type="range"] { width: 90px; }
+.viewer-stage { position: relative; background: #000; border: 1px solid #40526a; border-radius: 10px; overflow: hidden; }
+#viewer3d { display: block; width: 100%; height: 480px; background: #000; touch-action: none; cursor: grab; }
+#viewer3d:active { cursor: grabbing; }
+#viewer3d:focus-visible { outline: 2px solid #90caf9; outline-offset: -3px; }
+#viewerEmpty { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: #d1d8e0; pointer-events: none; }
+button:disabled { opacity: .45; cursor: wait; }
+@media (max-width: 850px) { .card-row-main { grid-template-columns: 1fr; } .chart-body { flex-wrap: wrap; } .app-shell { padding: 12px; } #viewer3d { height: 360px; } .app-bg { padding: 6px; } }
+
+:root{--amber:#F59E0B;--amber-hover:#D97706;--amber-bg:#FFFBEB;--blue:#0284C7;--blue-hover:#0369A1;--emerald:#10B981;--emerald-bg:#ECFDF5;--red:#DC2626;--red-bg:#FEF2F2;--slate:#0F172A;--canvas:#F8FAFC;--surface:#FFFFFF;--border:#CBD5E1;--text-main:#0F172A;--text-muted:#475569;}
+html,body{height:100%;}html,body,button,input,select,textarea,pre{font-family:'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif;line-height:1.5;}*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+body{margin:0;background:var(--canvas);color:var(--text-main);font-size:14px;}.app-bg{height:100dvh;min-height:0;padding:12px;}.app-shell{height:100%;max-width:none;padding:0;gap:16px;background:none;color:var(--text-main);border:0;box-shadow:none;backdrop-filter:none;}
+.app-header{margin:0;height:56px;flex:none;gap:16px;}.app-title{gap:16px;}.logo-mark{width:48px;height:48px;background:var(--slate);color:var(--amber);box-shadow:none;border-radius:8px;font-size:22px;}.logo-text{display:flex;align-items:baseline;gap:16px;}.logo-text h1{font-size:26px;color:var(--slate);}.logo-caption{font-size:13px;color:var(--text-muted);opacity:1;margin:0;}.header-actions{display:flex;gap:16px;align-items:center;}.badge{border:1px solid #F59E0B66;border-radius:6px;background:var(--slate);color:var(--amber);font-size:12px;padding:8px 12px;}.header-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 20px;border:1px solid var(--slate);border-radius:8px;color:var(--slate);font-weight:bold;text-decoration:none;}
+.desktop-workspace{flex:1;min-height:0;display:grid;grid-template-columns:minmax(620px,44%) minmax(0,1fr);gap:16px;}.control-panel{min-height:0;display:flex;flex-direction:column;gap:16px;}.card{position:relative;margin:0;padding:12px;border-radius:8px;min-width:0;}.glass{background:var(--surface);border:1px solid var(--slate);box-shadow:0 2px 4px #0f172a0d;}.card-title{color:var(--slate);font-size:13px;margin:0;line-height:1.5;}.control-panel>.card>.card-title,.results-heading .card-title{position:absolute;top:-11px;left:12px;background:white;padding:0 6px;font-size:13px;}.card-title small{font-size:11px;}
+label{font-size:14px;color:var(--slate);font-weight:bold;margin:0;}.input-panel{display:grid;grid-template-columns:1fr 1fr;gap:16px;}.file-row{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:16px;}input[type='file'],input[type='number']{min-width:0;min-height:56px;height:56px;font-size:16px;padding:8px;border:1px solid var(--slate);border-radius:8px;background:white;color:var(--slate);box-shadow:none;}input[type='file']{font-size:12px;padding:0;line-height:54px;}input[type='file']::file-selector-button{font-family:'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif;min-height:56px;min-width:96px;padding:8px;margin-right:16px;border:0;border-right:1px solid var(--slate);border-radius:0;background:#E2E8F0;color:var(--slate);font-size:12px;font-weight:bold;}input[type='number']:focus,input[type='file']:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 2px #0284c740;}
+button,button.btn-primary,button.btn-outline,button.btn-ghost{min-height:56px;min-width:56px;padding:10px 16px;border-radius:8px;font-size:16px;font-weight:bold;cursor:pointer;line-height:1.5;}.btn-primary{background:var(--blue);color:white;border:1px solid var(--blue);box-shadow:0 2px 5px #0f172a26;}.btn-primary:hover{background:var(--blue-hover);box-shadow:0 4px 8px #0f172a26;}.btn-outline{background:white;color:var(--blue-hover);border:1px solid var(--slate);box-shadow:none;}.btn-outline:hover{background:#E0F2FE;box-shadow:none;}.btn-ghost{background:white;color:var(--slate);border:1px solid var(--slate);box-shadow:none;}.btn-ghost:hover{background:#E2E8F0;color:var(--slate);border-color:var(--slate);}.btn-primary:active,.btn-outline:active,.btn-ghost:active{transform:scale(.95);filter:none;box-shadow:none;}button:disabled{opacity:.5;cursor:wait;transform:none;}:focus-visible{outline:3px solid var(--amber);outline-offset:3px;}
+.condition-panel{display:grid;grid-template-columns:176px auto minmax(64px,1fr) auto minmax(64px,1fr);gap:16px;align-items:center;}.condition-panel label{font-size:12px;white-space:nowrap;}.swap-row{margin:0;}.swap-row span{display:none;}#swapXYButton{width:100%;padding:8px;font-size:13px;border:2px solid var(--amber);background:var(--amber-bg);color:#92400E;}#swapXYButton[aria-pressed='true']{background:var(--amber);color:var(--slate);border-color:var(--amber-hover);}
+.execution-panel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:center;background:var(--amber-bg);border:2px solid var(--amber);}.run-buttons{grid-row:1/3;display:flex;gap:16px;align-items:center;}#startButton{width:auto;min-width:144px;}#cancelButton{min-height:64px;border:2px solid white;background:var(--red);color:white;font-size:16px;box-shadow:0 2px 5px #0002;}#cancelButton:hover{background:#B91C1C;}.progress{margin:0;gap:16px;}.progress-ring{width:40px;height:40px;flex-shrink:0;}.progress-ring .bg{stroke:#E2E8F0;}.progress-ring .bar{stroke:var(--blue);}.progress-info{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;gap:16px;}.progress-label{font-size:12px;color:#92400E;font-weight:bold;opacity:1;overflow-wrap:anywhere;}.progress-percent{font-size:22px;margin-left:auto;color:var(--slate);}.hint-text{color:var(--text-muted);font-size:11px;opacity:1;line-height:1.4;}.execution-panel #operationDetail{margin:0;font-size:11px;}
+.results-panel{display:flex;flex-direction:column;gap:16px;}.results-heading{position:absolute;top:0;left:0;right:0;height:0;}.results-heading>span{position:absolute;right:12px;top:-10px;background:white;padding:0 6px;font-size:11px;color:var(--text-muted);}.result-row{display:grid;grid-template-columns:112px minmax(0,1fr) 72px;gap:16px;align-items:center;}.result-name{border-left:4px solid var(--emerald);padding-left:8px;font-size:12px;color:var(--slate);}.result-name strong{display:block;font-size:18px;line-height:1.5;font-variant-numeric:tabular-nums;}.high .result-name{border-color:var(--red);}.low .result-name{border-color:var(--blue);}.row-adjust{display:flex;gap:16px;align-items:center;min-width:0;}.range-row{display:flex;flex:1;gap:16px;min-width:0;}.range-row input{width:100%;font-size:14px;}.range-row span{font-size:12px;}.row-adjust button{padding:8px;min-width:64px;}.outside-note{font-size:12px;color:var(--text-muted);}.result-row>button{padding:8px;}.results-panel #downloadAll{background:var(--blue);color:white;box-shadow:0 2px 5px #0f172a26;width:100%;margin:0;font-size:16px;}#downloadAll:hover{background:var(--blue-hover);}#saveStatus{font-size:11px;line-height:1.4;margin:-8px 0 0;}
+.viewer-panel{min-height:0;display:flex;flex-direction:column;gap:8px;padding:12px;}.viewer-panel>.card-title{font-size:16px;}.viewer-toolbar{margin:0;display:flex;flex-wrap:wrap;gap:16px;padding:0;border:0;background:white;align-items:center;}.viewer-toolbar label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;font-size:13px;margin:0;}.viewer-toolbar input[type='checkbox']{width:24px;height:24px;accent-color:var(--blue);}.viewer-toolbar input[type='range']{width:72px;height:32px;accent-color:var(--blue);}.viewer-toolbar button{padding:8px 12px;}.viewer-stage{position:relative;background:#000;border:1px solid var(--slate);border-radius:8px;min-height:150px;flex:1;}.viewer-stage #viewer3d{position:absolute;inset:0;width:100%;height:100%;background:#000;touch-action:none;cursor:crosshair;}#viewerEmpty{color:#fff;}#viewerStatus{margin:0;font-size:10px;}.mouse-guide{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:11px;color:var(--slate);margin:0;font-weight:bold;}.selection-status{font-size:12px;margin:0;color:var(--slate);line-height:1.4;overflow-wrap:anywhere;}.viewer-panel>.hint-text:last-of-type{font-size:10px;margin:0;}
+.viewer-telemetry{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,1fr);gap:16px;min-height:90px;height:110px;}.summary-panel{display:flex;align-items:center;gap:12px;padding:8px;border-color:var(--border);}.chart-section{border:0;padding:0;margin:0;}.chart-header{margin:0;}.chart-header h3{font-size:11px;margin:0;}.chart-header small{font-size:9px;color:var(--text-muted);}.chart-body{gap:8px;flex-wrap:nowrap;}#ratioChart{width:74px;height:58px;}.chart-legend{font-size:10px;gap:2px;}.legend-color{display:inline-block;width:8px;height:8px;margin-right:4px;}.diff-panel{gap:8px;}.diff-item{font-size:10px;gap:2px;}.diff-item strong{font-size:13px;white-space:nowrap;}.diff-item small{font-size:9px;}.log-panel{min-height:0;display:flex;flex-direction:column;padding:8px;border-color:var(--border);}.log-panel .card-title{font-size:11px;}.log{margin:4px 0 0;min-height:0;flex:1;max-height:none;overflow:auto;font-size:10px;line-height:1.4;background:var(--canvas);color:var(--slate);border:1px solid var(--border);border-radius:6px;padding:4px;}
+.rotation-pin,.selection-marker{position:absolute;pointer-events:none;z-index:3;}.rotation-pin{width:14px;height:14px;border:2px solid white;border-radius:50%;background:var(--amber);transform:translate(-50%,-50%);box-shadow:0 0 0 2px black;}.rotation-pin::before{content:'';position:absolute;width:2px;height:24px;background:var(--amber);left:4px;bottom:12px;}.rotation-pin span{position:absolute;left:10px;bottom:29px;white-space:nowrap;background:var(--amber);color:var(--slate);border-radius:4px;padding:2px 6px;font-size:11px;font-weight:bold;}.selection-marker{width:22px;height:22px;border:2px solid var(--red);outline:1px solid white;transform:translate(-50%,-50%);border-radius:3px;}
+.error-notice{display:flex;position:fixed;right:16px;top:88px;z-index:10000;gap:16px;width:min(620px,calc(100vw - 32px));max-height:60vh;overflow:auto;margin:0;padding:16px;border:2px solid var(--red);border-radius:8px;background:var(--red-bg);color:var(--red);box-shadow:0 8px 30px #0003;}.error-notice p{margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;}.error-notice button{min-height:56px;flex-shrink:0;background:var(--red);color:white;border:1px solid white;border-radius:8px;padding:8px 16px;}.toast{background:var(--slate);color:white;max-width:calc(100vw - 32px);width:max-content;border-radius:8px;padding:12px 20px;font-size:14px;}.app-footer{flex:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0;border:0;font-size:10px;color:var(--text-muted);opacity:1;}
+@media(min-width:1200px) and (min-height:700px) and (max-height:850px){.app-bg{padding:8px;}.app-shell{gap:12px;}.app-header{height:56px;}.card{padding:8px;}.control-panel{gap:16px;}.viewer-panel{padding:8px;gap:6px;}.viewer-telemetry{height:94px;min-height:94px;}.summary-panel{gap:8px;}.viewer-toolbar label,.viewer-toolbar button{font-size:12px;}.logo-caption{display:none;}.results-panel{gap:16px;}}
+@media(max-width:1199px){html,body{height:auto;}.app-bg{height:auto;min-height:100dvh;}.desktop-workspace{display:flex;flex-direction:column;}.viewer-panel{min-height:720px;}.control-panel{min-height:auto;}.viewer-stage{min-height:320px;}.logo-caption{display:none;}.input-panel{grid-template-columns:1fr;}.condition-panel{grid-template-columns:1fr 64px 1fr 64px 1fr;}.condition-panel .swap-row{grid-column:1/-1;}.viewer-telemetry{grid-template-columns:1fr 1fr;}}
+@media(min-width:1200px) and (max-height:699px){html,body{height:auto;}.app-bg{height:auto;min-height:100dvh;}.desktop-workspace{min-height:730px;}.viewer-panel{min-height:730px;}.logo-caption{display:none;}}
+.execution-panel[data-state='complete']{background:var(--emerald-bg);border-color:var(--emerald);}.execution-panel[data-state='complete'] .progress-label{color:#065F46;}.execution-panel[data-state='complete'] .progress-label::before{content:'✓ ';}.execution-panel[data-state='error']{background:var(--red-bg);border-color:var(--red);}.execution-panel[data-state='error'] .progress-label{color:var(--red);}.execution-panel[data-state='error'] .progress-label::before{content:'! ';}.execution-panel[data-state='running'] .progress-label::before{content:'▶ ';}.execution-panel[data-state='stopped'] .progress-label::before{content:'■ ';}.execution-panel[data-state='idle']{background:var(--canvas);border-color:var(--border);}
+
+/* Professional CAD console: black / white / neon blue. */
+:root{color-scheme:dark;--amber:#30C7FF;--amber-hover:#008AD4;--amber-bg:#081B29;--blue:#30C7FF;--blue-hover:#70DAFF;--emerald:#30C7FF;--emerald-bg:#081B29;--red:#FF526D;--red-bg:#251019;--slate:#F1F5F9;--canvas:#05070A;--surface:#0C1016;--border:#283545;--text-main:#F1F5F9;--text-muted:#9CAFC2;}
+html,body,button,input,select,textarea,pre,input::file-selector-button{font-family:'Meiryo','メイリオ','Hiragino Kaku Gothic ProN',sans-serif;line-height:1.5;}
+body,.app-bg{background:#05070A;color:#F1F5F9;font-size:14px;}.app-bg{padding:12px;}.app-shell{gap:12px;}.app-header{height:48px;border-bottom:1px solid #283545;padding-bottom:8px;}.app-title,.logo-text{gap:12px;}.logo-mark{height:36px;width:36px;border-radius:4px;background:#071723;color:#30C7FF;border:1px solid #30C7FF;font-size:20px;box-shadow:0 0 14px #30c7ff24;}.logo-text h1{font-size:20px;font-weight:600;letter-spacing:.04em;color:white;}.logo-caption{font-size:12px;color:#9CAFC2;}.header-actions{gap:12px;}.badge{border:1px solid #254B65;background:#091824;color:#70DAFF;border-radius:4px;padding:4px 10px;font-size:12px;box-shadow:none;}.header-actions a{min-height:32px;border:1px solid #283545;border-radius:4px;color:#E4ECF5;padding:0 12px;font-size:13px;}
+.desktop-workspace{grid-template-columns:minmax(560px,40%) minmax(0,1fr);gap:12px;}.control-panel{gap:14px;}.card,.glass{border:1px solid #283545;border-radius:6px;background:#0C1016;box-shadow:none;padding:12px;}.card-title,.viewer-panel>.card-title{font-size:14px;font-weight:600;color:#F1F5F9;}.control-panel>.card>.card-title,.results-heading .card-title,.results-heading>span{background:#0C1016;color:#C5D2E0;}.results-heading>span{font-size:12px;}.card-title small{font-size:12px;}
+label,.condition-panel label{font-size:13px;color:#C5D2E0;font-weight:400;}.input-panel,.file-row{gap:12px;}.file-row{grid-template-columns:30px minmax(0,1fr);}
+input[type='number']{min-height:48px;height:48px;font-size:22px;font-weight:500;font-variant-numeric:tabular-nums;background:#030609;color:#FFFFFF;border:1px solid #3B5067;border-radius:4px;padding:6px 10px;box-shadow:inset 0 1px 4px #0008;}
+input[type='file']{min-height:38px;height:38px;font-size:13px;line-height:36px;background:#070B10;color:#D5DFEA;border:1px solid #283545;border-radius:4px;}
+input[type='file']::file-selector-button{min-height:36px;height:36px;min-width:90px;margin-right:10px;padding:6px 10px;font-size:12px;background:#14202D;color:#E4ECF5;border-right:1px solid #283545;}
+input[type='number']:focus,input[type='file']:focus{background:#030609;border-color:#30C7FF;box-shadow:0 0 0 1px #30C7FF,0 0 12px #30c7ff20;}
+button,button.btn-primary,button.btn-outline,button.btn-ghost{font-size:13px;font-weight:500;min-height:36px;min-width:36px;padding:7px 12px;border-radius:4px;line-height:1.5;box-shadow:none;}
+button.btn-primary,#startButton,.results-panel #downloadAll{min-height:40px;background:#0B93D0;border:1px solid #30C7FF;color:#FFFFFF;font-size:14px;box-shadow:0 0 12px #30c7ff18;padding:8px 14px;}
+button.btn-primary:hover,#startButton:hover,.results-panel #downloadAll:hover{background:#087FB5;box-shadow:0 0 16px #30c7ff40;}
+button.btn-outline,button.btn-ghost{background:#111B27;color:#E4ECF5;border:1px solid #36516A;box-shadow:none;}
+button.btn-outline:hover,button.btn-ghost:hover{background:#122D41;border-color:#30C7FF;color:#FFFFFF;box-shadow:0 0 9px #30c7ff20;}
+button.btn-primary:active,button.btn-outline:active,button.btn-ghost:active{transform:none;box-shadow:inset 0 2px 5px #0006;filter:brightness(.85);}button:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+:focus-visible{outline:2px solid #30C7FF;outline-offset:3px;}
+.condition-panel{grid-template-columns:164px auto minmax(62px,1fr) auto minmax(62px,1fr);gap:12px;}.condition-panel label{font-size:12px;}#swapXYButton{min-height:40px;font-size:12px;border:1px solid #36516A;background:#111B27;color:#C5D2E0;box-shadow:none;}#swapXYButton[aria-pressed='true']{border-color:#30C7FF;background:#09334A;color:#8AE3FF;box-shadow:0 0 10px #30c7ff20;}
+.execution-panel,.execution-panel[data-state='idle']{background:#0B141E;border-color:#284C68;}.execution-panel{gap:0 12px;}.run-buttons{gap:12px;}#startButton{min-width:112px;}#cancelButton{min-height:40px;font-size:13px;background:#24131B;color:#FF8094;border:1px solid #A5344B;box-shadow:none;}#cancelButton:hover{background:#3D1724;}.progress{gap:12px;}.progress-ring{width:32px;height:32px;}.progress-ring .bg{stroke:#243344;}.progress-ring .bar{stroke:#30C7FF;}.progress-label{font-size:13px;color:#A4E6FF;}.progress-percent{font-size:14px;color:#FFFFFF;}.progress-info{gap:12px;}.execution-panel #operationDetail,.hint-text{font-size:12px;color:#9CAFC2;}
+.execution-panel[data-state='complete']{background:#0B1822;border-color:#30C7FF;}.execution-panel[data-state='complete'] .progress-label{color:#A4E6FF;}.execution-panel[data-state='error']{background:#251019;border-color:#FF526D;}.execution-panel[data-state='error'] .progress-label{color:#FF8094;}
+.results-panel{gap:12px;}.result-row{grid-template-columns:98px minmax(0,1fr) 60px;gap:12px;}.result-name{font-size:12px;color:#C5D2E0;border-left-color:#9CAFC2;}.result-name strong{font-size:14px;font-weight:600;color:white;}.high .result-name{border-color:#FF526D;}.low .result-name{border-color:#30C7FF;}.row-adjust,.range-row{gap:10px;}.range-row input{font-size:22px;}.range-row span{align-self:center;color:#9CAFC2;}.row-adjust button{min-width:52px;}.outside-note{font-size:12px;color:#9CAFC2;}#saveStatus{font-size:12px;margin:0;}
+.viewer-panel{padding:12px;gap:8px;border-top:2px solid #30C7FF;box-shadow:0 -2px 16px #30c7ff0c;}.viewer-toolbar{gap:12px;background:transparent;}.viewer-toolbar label{font-size:12px;min-height:36px;color:#C5D2E0;gap:6px;}.viewer-toolbar button{font-size:13px;min-height:36px;padding:7px 12px;}.viewer-toolbar input[type='checkbox']{width:18px;height:18px;accent-color:#30C7FF;}.viewer-toolbar input[type='range']{width:72px;height:24px;accent-color:#30C7FF;}.viewer-stage{background:#000;border:1px solid #233140;border-radius:4px;min-height:180px;}.viewer-stage #viewer3d{background:#000;}#viewerEmpty{color:#9CAFC2;font-size:13px;}#viewerStatus{font-size:11px;}.mouse-guide{font-size:12px;color:#B4C9DC;font-weight:400;gap:4px 12px;}.selection-status{font-size:12px;color:#C5D2E0;}.viewer-panel>.hint-text:last-of-type{font-size:11px;}
+.viewer-telemetry{gap:12px;height:110px;min-height:110px;grid-template-columns:minmax(260px,1fr) minmax(0,1fr);}.summary-panel,.log-panel{border-color:#283545;background:#090D13;padding:8px;}.chart-header h3,.log-panel .card-title{font-size:12px;color:#C5D2E0;}.chart-header small{font-size:10px;color:#9CAFC2;}.chart-legend{font-size:11px;color:#C5D2E0;}.diff-item{font-size:11px;color:#9CAFC2;}.diff-item strong{font-size:13px;color:#FFFFFF;}.log{font-size:11px;border-color:#243344;background:#05070A;color:#9CAFC2;border-radius:3px;}.rotation-pin{background:#30C7FF;box-shadow:0 0 10px #30c7ff80;}.rotation-pin::before{background:#30C7FF;}.rotation-pin span{background:#092A3F;color:#A4E6FF;border:1px solid #30C7FF;border-radius:3px;font-size:12px;}.selection-marker{border-color:#FFFFFF;outline:1px solid #30C7FF;box-shadow:0 0 10px #30c7ff80;}
+.error-notice{background:#251019;color:#FF9AAB;border:1px solid #FF526D;border-radius:6px;font-size:14px;}.error-notice button{min-height:36px;font-size:13px;border:1px solid #A5344B;background:#3D1724;color:white;border-radius:4px;}.toast{background:#0D2434;border:1px solid #30C7FF;color:#E4F6FF;border-radius:4px;font-size:13px;}.app-footer{font-size:11px;color:#8195AB;}
+@media(min-width:1200px) and (min-height:700px) and (max-height:850px){.app-header{height:48px;}.control-panel{gap:14px;}.card{padding:10px;}.viewer-panel{padding:10px;gap:6px;}.viewer-telemetry{height:106px;min-height:106px;}.results-panel{gap:12px;}}
+@media(max-width:1199px){.condition-panel{grid-template-columns:1fr 64px 1fr 64px 1fr;}.condition-panel .swap-row{grid-column:1/-1;}.viewer-telemetry{grid-template-columns:1fr 1fr;}}
+body input[type='number'],body .range-row input[type='number']{font-size:22px;}
+/* Graph below the classification controls; log remains below 3D. */
+.control-panel>.summary-panel{flex:1;min-height:100px;display:flex;justify-content:space-around;gap:16px;padding:12px;}.control-panel>.summary-panel .chart-section{flex:1;min-width:0;}.control-panel>.summary-panel .chart-body{justify-content:center;}.control-panel>.summary-panel #ratioChart{width:150px;height:116px;max-height:100%;}.control-panel>.summary-panel .chart-legend{font-size:12px;}.control-panel>.summary-panel .diff-panel{gap:16px;}.viewer-telemetry{grid-template-columns:1fr;}
+@media(min-width:1200px) and (min-height:700px) and (max-height:850px){.control-panel>.summary-panel{padding:6px 10px;min-height:88px;}.control-panel>.summary-panel #ratioChart{width:100px;height:76px;}.control-panel>.summary-panel .chart-header{display:none;}}
+/* Enlarged comparison graph and labels. */
+.control-panel>.summary-panel{min-height:390px;flex-wrap:wrap;align-content:center;}.control-panel>.summary-panel #ratioChart{width:450px;height:348px;max-width:100%;max-height:none;}.control-panel>.summary-panel .chart-body{flex-wrap:wrap;}.control-panel>.summary-panel .chart-legend{font-size:24px;}.control-panel>.summary-panel .diff-item{font-size:22px;}.control-panel>.summary-panel .diff-item strong{font-size:26px;}.control-panel>.summary-panel .diff-item small{font-size:18px;}.control-panel>.summary-panel .diff-panel{display:flex;gap:28px;}.control-panel>.summary-panel .chart-header{display:block;}.control-panel>.summary-panel .chart-header h3{font-size:12px;}
+@media(min-width:1200px) and (max-height:850px){.control-panel>.summary-panel{min-height:290px;}.control-panel>.summary-panel #ratioChart{width:300px;height:228px;}.control-panel>.summary-panel .chart-body{flex-wrap:nowrap;}}
+@media(min-width:1200px) and (max-height:1050px){html,body{height:auto;}.app-bg{height:auto;min-height:100dvh;}.desktop-workspace{min-height:850px;}.control-panel{min-height:auto;}.viewer-panel{min-height:850px;}}
+.control-panel>.summary-panel{display:flex;flex-direction:column;flex-wrap:nowrap;flex:none;min-height:0;align-items:stretch;gap:12px;}.control-panel>.summary-panel .chart-section{flex:none;width:100%;}.control-panel>.summary-panel .chart-body{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;}.control-panel>.summary-panel #ratioChart{flex:none;object-fit:contain;}.control-panel>.summary-panel .chart-legend{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px 18px;}.control-panel>.summary-panel .diff-panel{justify-content:center;}
+html,body{height:auto;}.app-bg{height:auto;min-height:100dvh;}.control-panel{min-height:auto;}
+.category-stats{width:100%;border-collapse:collapse;table-layout:fixed;color:#F1F5F9;font-size:24px;line-height:1.5;font-variant-numeric:tabular-nums;}.category-stats th,.category-stats td{padding:8px 10px;border-bottom:1px solid #283545;white-space:nowrap;font-size:24px;font-weight:400;}.category-stats thead th{color:#C5D2E0;text-align:right;}.category-stats th:first-child{text-align:left;width:32%;}.category-stats td{text-align:right;}.category-stats .legend-color{width:12px;height:12px;margin-right:8px;}.category-stats tbody tr:last-child>*{border-bottom:0;}
+
+.desktop-workspace{grid-template-columns:minmax(640px,46%) minmax(480px,1fr);gap:16px;align-items:stretch;}.input-panel{grid-template-columns:1fr 1fr auto;gap:10px;}.input-panel .file-row{grid-template-columns:28px minmax(0,1fr);gap:6px;}.input-panel .swap-row{width:142px;}.input-panel #swapXYButton{font-size:11px;}.control-panel{gap:24px;}.phase-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;position:relative;align-items:stretch;}.phase{background:#12516A;border:1px solid #287A96;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:16px;min-width:0;}.phase h2{font-size:16px;margin:0;color:white;}.phase-arrow{position:absolute;left:50%;top:32%;transform:translateX(-50%);color:white;font-size:38px;z-index:2;text-shadow:0 2px 4px black;pointer-events:none;}.phase .card{background:transparent;border:0;padding:0;box-shadow:none;}.phase .card-title,.phase .results-heading{display:none;}.phase .condition-panel{display:grid;grid-template-columns:1fr;gap:12px;}.phase .condition-panel label{font-size:13px;color:white;}.phase input[type=number]{width:100%;height:48px;font-size:24px;}.phase .condition-panel #highTolerance{margin-bottom:72px;}.phase .execution-panel{display:flex;flex-wrap:wrap;gap:10px;}.phase .run-buttons{width:100%;}.phase #startButton{flex:1;}.phase .progress{flex:1;}.phase .progress-label,.phase .hint-text{color:#D6F0FF;}.phase .results-panel{gap:14px;}.phase .result-row{display:block;}.phase .result-name{display:flex;justify-content:space-between;color:white;margin-bottom:6px;}.phase .result-name strong{font-size:14px;}.phase .row-adjust{display:block;}.phase .range-row{display:flex;gap:6px;}.phase .range-row input{min-width:0;}.phase .result-row.ok{display:none;}.phase #adjustHighBtn,.phase #adjustLowBtn,.phase #downloadHigh,.phase #downloadLow,.phase #downloadOk{display:none;}.phase #downloadAll,.phase #adjustBothBtn{width:100%;min-height:40px;}.phase #saveStatus{font-size:11px;}.phase-chart{margin-top:auto;display:flex;flex-direction:column;background:#070C12;padding:8px;}.phase canvas#beforeChart,.phase canvas#ratioChart{width:100%;height:auto;max-height:none;aspect-ratio:9/7;}.phase .summary-panel{display:flex;flex-direction:column;min-height:0;margin-top:auto;gap:8px;background:#070C12;padding:8px;}.phase .chart-body{display:block;}.phase .chart-header{display:none;}.phase-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;font-size:14px;}.phase .category-stats th,.phase .category-stats td{font-size:14px;padding:5px 2px;}.phase .category-stats .legend-color{width:7px;height:7px;margin-right:3px;}.z-controls{display:flex;align-items:center;gap:6px;font-size:12px;color:#B4C9DC;}.z-controls button[aria-pressed=true]{background:#087FB5;border-color:#30C7FF;color:white;}.viewer-panel{min-height:800px;}.viewer-stage{min-height:340px;}.app-header{flex-shrink:0;}.app-bg{height:auto;min-height:100dvh;}.desktop-workspace{min-height:0;}
+@media(max-width:1199px){.desktop-workspace{display:flex;flex-direction:column;}.input-panel{grid-template-columns:1fr 1fr auto;}.viewer-panel{min-height:740px;}}
+@media(max-width:650px){.phase-columns{grid-template-columns:1fr;}.phase-arrow{display:none;}.input-panel{grid-template-columns:1fr;}.phase .condition-panel #highTolerance{margin-bottom:0;}}
+.z-controls button{background:#111B27;border:1px solid #36516A;color:#E4ECF5;}.number-control{position:relative;min-width:0;flex:1;}.number-control input[type=number]{padding-right:32px;appearance:textfield;}.number-control input::-webkit-inner-spin-button{appearance:none;}.number-steps{position:absolute;right:2px;top:2px;bottom:2px;display:flex;flex-direction:column;width:28px;}.number-steps button{min-height:0;height:50%;min-width:0;padding:0;background:#122D41;border:1px solid #36516A;color:white;font-size:12px;line-height:1;}.phase .condition-panel #highTolerance{margin-bottom:0;}.phase .condition-panel .number-control:first-of-type{margin-bottom:72px;}
+/* 1031-r14: dark neon workflow and vertically ordered correction inputs. */
+html,body,button,input,select,textarea,pre,table{font-family:'Meiryo','メイリオ',sans-serif;}
+.phase{background:linear-gradient(145deg,#0B141F,#05090F);border:1px solid #20516A;border-radius:12px;box-shadow:inset 0 1px 0 #30c7ff30,0 0 18px #008bdb12;}.phase h2{color:#BDEBFF;border-bottom:1px solid #16384B;padding-bottom:10px;letter-spacing:.04em;}.phase-arrow{color:#60D7FF;text-shadow:0 0 14px #30C7FF;}.phase .result-name{color:#CFEAF7;}.phase .range-row{display:flex;flex-direction:column;gap:4px;}.phase .range-row .number-control{flex:none;width:100%;}.phase .range-divider{color:#6AB2D1;line-height:1;font-size:14px;align-self:center;}.phase .result-row.low{margin-top:18px;}.phase input[type=number]{background:#020609;border-color:#244A60;color:#F1F8FF;}.phase .number-steps button{background:#0B1B29;border-color:#22485E;color:#81DFFF;}.phase .number-steps button:hover{background:#123B52;}.phase-chart,.phase .summary-panel{background:#040A10;border:1px solid #18384A;border-radius:8px;}.phase-legend{font-size:14px;}.viewer-toolbar select{font-family:'Meiryo','メイリオ',sans-serif;font-size:13px;min-height:36px;padding:4px 8px;background:#081723;color:#DAF4FF;border:1px solid #295775;border-radius:4px;}.legend-high{background:#FF526D;}.legend-ok{background:#39E6A2;}.legend-low{background:#30C7FF;}.phase #startButton,.phase #adjustBothBtn,.phase #downloadAll{background:#072A40;border-color:#22B9FF;box-shadow:0 0 12px #20b8ff26;color:#D9F5FF;}.phase #startButton:hover,.phase #adjustBothBtn:hover,.phase #downloadAll:hover{background:#0B4160;}
+
+/* Aligned input rows; all primary controls fit the desktop viewport. */
+@media(min-width:1200px){
+html,body{height:100%;}.app-bg{height:100dvh;min-height:0;padding:8px;}.app-shell{height:100%;gap:8px;}.app-header{height:40px;padding-bottom:4px;}.desktop-workspace{display:grid;grid-template-columns:minmax(610px,46%) minmax(0,1fr);min-height:0;flex:1;gap:12px;}.control-panel{min-height:0;gap:10px;display:grid;grid-template-rows:58px minmax(0,1fr);}.input-panel{padding:8px;}.phase-columns{min-height:0;gap:16px;}.phase{min-height:0;padding:8px;gap:8px;display:grid;grid-template-rows:24px 204px 82px minmax(0,1fr);}.phase h2{font-size:14px;padding:0;margin:0;line-height:24px;}.phase .condition-panel{height:204px;display:block;position:relative;}.phase .condition-panel label{position:absolute;left:0;height:18px;line-height:18px;font-size:12px;}.phase .condition-panel label[for=highTolerance]{top:0;}.phase .condition-panel label[for=lowTolerance]{top:150px;}.phase .condition-panel .number-control{position:absolute;left:0;right:0;margin:0!important;}.phase .condition-panel .number-control:has(#highTolerance){top:18px;}.phase .condition-panel .number-control:has(#lowTolerance){top:168px;}.phase input[type=number]{height:36px;min-height:36px;font-size:22px;}.phase .results-panel{display:contents;}.correction-ranges{height:204px;display:grid;grid-template-rows:96px 96px;gap:12px;}.phase .result-row{margin:0!important;}.phase .result-name{height:18px;line-height:18px;margin:0;font-size:12px;}.phase .range-row{gap:0;display:grid;grid-template-rows:36px 6px 36px;}.phase .range-divider{line-height:6px;font-size:10px;}.phase .execution-panel{height:82px;min-height:0;align-content:start;gap:4px;}.phase .run-buttons{height:32px;}.phase #startButton,.phase #cancelButton,.phase #adjustBothBtn,.phase #downloadAll{height:32px;min-height:32px;padding:3px 8px;font-size:12px;}.phase .progress-ring{width:24px;height:24px;}.phase .progress-label{font-size:11px;}.phase .progress-percent{font-size:12px;}.phase #operationDetail{font-size:10px;}.correction-actions{display:grid;grid-template-rows:32px 32px 14px;gap:2px;min-height:0;}.phase #saveStatus{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:14px;margin:0;}.phase-chart,.phase .summary-panel{margin:0;padding:4px;min-height:0;overflow:hidden;}.phase-chart{display:grid;grid-template-rows:minmax(0,1fr) 22px;}.phase .summary-panel{display:grid;grid-template-rows:minmax(0,1fr) 88px;gap:0;}.phase .chart-section,.phase .chart-body{height:100%;min-height:0;width:100%;}.phase canvas#beforeChart,.phase canvas#ratioChart{width:100%;height:100%;min-height:0;max-height:100%;object-fit:contain;aspect-ratio:auto;}.phase-legend{font-size:11px;gap:8px;}.phase .category-stats{height:88px;table-layout:fixed;}.phase .category-stats th,.phase .category-stats td{font-size:11px;line-height:18px;padding:1px 2px;}.category-stats th:first-child{width:27%;}.phase .category-stats .legend-color{margin-right:2px;width:5px;height:5px;}.viewer-panel{min-height:0;padding:8px;gap:5px;}.viewer-stage{min-height:100px;}.viewer-toolbar{gap:6px;}.viewer-toolbar label{min-height:28px;font-size:11px;}.viewer-toolbar button,.viewer-toolbar select{min-height:28px;font-size:11px;padding:4px 7px;}.z-controls{gap:4px;}.viewer-panel>.card-title{font-size:13px;}.viewer-telemetry{height:75px;min-height:75px;}.mouse-guide,.selection-status{font-size:10px;}.app-footer{font-size:9px;}.phase-arrow{font-size:28px;}
+}
+/* From Uiverse.io by Nawsome */ 
+.loadingspinner {
+  --square: 26px;
+  --offset: 30px;
+  --duration: 2.4s;
+  --delay: 0.2s;
+  --timing-function: ease-in-out;
+  --in-duration: 0.4s;
+  --in-delay: 0.1s;
+  --in-timing-function: ease-out;
+  width: calc( 3 * var(--offset) + var(--square));
+  height: calc( 2 * var(--offset) + var(--square));
+  padding: 0px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 10px;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.loadingspinner div {
+  display: inline-block;
+  background: darkorange;
+    /*background: var(--text-color);*/
+    /*box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.4);*/
+  border: none;
+  border-radius: 2px;
+  width: var(--square);
+  height: var(--square);
+  position: absolute;
+  padding: 0px;
+  margin: 0px;
+  font-size: 6pt;
+  color: black;
+}
+
+.loadingspinner #square1 {
+  left: calc( 0 * var(--offset) );
+  top: calc( 0 * var(--offset) );
+  animation: square1 var(--duration) var(--delay) var(--timing-function) infinite,
+               squarefadein var(--in-duration) calc(1 * var(--in-delay)) var(--in-timing-function) both !important;
+}
+
+.loadingspinner #square2 {
+  left: calc( 0 * var(--offset) );
+  top: calc( 1 * var(--offset) );
+  animation: square2 var(--duration) var(--delay) var(--timing-function) infinite,
+              squarefadein var(--in-duration) calc(1 * var(--in-delay)) var(--in-timing-function) both !important;
+}
+
+.loadingspinner #square3 {
+  left: calc( 1 * var(--offset) );
+  top: calc( 1 * var(--offset) );
+  animation: square3 var(--duration) var(--delay) var(--timing-function) infinite,
+               squarefadein var(--in-duration) calc(2 * var(--in-delay)) var(--in-timing-function) both !important;
+}
+
+.loadingspinner #square4 {
+  left: calc( 2 * var(--offset) );
+  top: calc( 1 * var(--offset) );
+  animation: square4 var(--duration) var(--delay) var(--timing-function) infinite,
+               squarefadein var(--in-duration) calc(3 * var(--in-delay)) var(--in-timing-function) both !important;
+}
+
+.loadingspinner #square5 {
+  left: calc( 3 * var(--offset) );
+  top: calc( 1 * var(--offset) );
+  animation: square5 var(--duration) var(--delay) var(--timing-function) infinite,
+               squarefadein var(--in-duration) calc(4 * var(--in-delay)) var(--in-timing-function) both !important;
+}
+
+@keyframes square1 {
+  0% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  8.333% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  100% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+}
+
+@keyframes square2 {
+  0% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  8.333% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  16.67% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  25.00% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  83.33% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  91.67% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  100% {
+    left: calc( 0 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+}
+
+@keyframes square3 {
+  0%,100% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  16.67% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  25.00% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  33.33% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  41.67% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  66.67% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  75.00% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  83.33% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  91.67% {
+    left: calc( 1 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+}
+
+@keyframes square4 {
+  0% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  33.33% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  41.67% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  50.00% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 2 * var(--offset) );
+  }
+
+  58.33% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  100% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+}
+
+@keyframes square5 {
+  0% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  50.00% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  58.33% {
+    left: calc( 3 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  66.67% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 0 * var(--offset) );
+  }
+
+  75.00% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+
+  100% {
+    left: calc( 2 * var(--offset) );
+    top: calc( 1 * var(--offset) );
+  }
+}
+
+@keyframes squarefadein {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.0;
+  }
+
+  100% {
+    transform: scale(1.0);
+    opacity: 1.0;
+  }
+}
+.loading-overlay{position:fixed;inset:0;z-index:30000;display:grid;place-items:center;background:#0009;backdrop-filter:blur(3px);}.loading-overlay[hidden]{display:none!important;}.loading-card{padding:32px 44px;text-align:center;background:#080F18;border:1px solid #285571;border-radius:14px;box-shadow:0 0 36px #009dff25;}.loading-card strong{color:#ECF8FF;font-size:16px;}.loading-card p{color:#9CB3C7;font-size:13px;}.loading-card button{background:#102A3E;border:1px solid #30C7FF;color:white;padding:6px 16px;min-height:32px;font-size:13px;}.phase-arrow{width:72px;height:38px;top:148px;filter:drop-shadow(0 0 7px #30C7FF99);}.phase-arrow svg{width:100%;height:100%;}.before-stats,.after-stats{width:100%;}.before-stats th,.before-stats td{overflow-wrap:anywhere;white-space:normal!important;}.before-stats th:first-child{width:23%;}.before-stats th:nth-child(2){width:24%;}.after-stats th:first-child{width:32%;}.phase .after-stats td{text-align:right;}
+@media(min-width:1200px){.phase-chart{grid-template-rows:minmax(0,1fr) 100px;}.phase .summary-panel{grid-template-rows:minmax(0,1fr) 100px;}.phase .before-stats,.phase .after-stats{height:100px;}.phase .before-stats th,.phase .before-stats td{font-size:10px;line-height:15px;padding:1px;}.phase .after-stats th,.phase .after-stats td{font-size:12px;}.phase-arrow{top:132px;width:64px;height:34px;}}
+
+/* From Uiverse.io by Vosoone — circuit SVG adapted for Pointoff. */
+#processingOverlay .loading-card{width:min(520px,90vw);box-sizing:border-box;padding:24px 28px;}
+#processingOverlay .main-container{display:flex;justify-content:center;align-items:center;width:100%;height:220px;}
+#processingOverlay .loader{width:100%;height:100%;overflow:visible;}
+#processingOverlay .trace-bg{stroke:#333;stroke-width:1.8;fill:none;}
+#processingOverlay .trace-flow{stroke-width:1.8;fill:none;stroke-dasharray:40 400;stroke-dashoffset:438;filter:drop-shadow(0 0 6px currentColor);animation:flow 3s cubic-bezier(.5,0,.9,1) infinite!important;}
+#processingOverlay .yellow{stroke:#ffea00;color:#ffea00;}
+#processingOverlay .blue{stroke:#00ccff;color:#00ccff;}
+#processingOverlay .green{stroke:#00ff15;color:#00ff15;}
+#processingOverlay .purple{stroke:#9900ff;color:#9900ff;}
+#processingOverlay .red{stroke:#ff3300;color:#ff3300;}
+@keyframes flow{to{stroke-dashoffset:0;}}
+#processingOverlay .chip-body{rx:20;ry:20;fill:#07131f;stroke:#38bdf8;stroke-width:1.5;}
+#processingOverlay .chip-text{font-family:'Meiryo','メイリオ',sans-serif;font-weight:bold;letter-spacing:1px;fill:#ecf8ff;}
+#processingOverlay .chip-pin{stroke:#444;stroke-width:.5;fill:#66879a;filter:drop-shadow(0 0 2px rgba(0,0,0,.6));}
+#processingProgress{min-height:24px;}
+
+/* 1031-r14: one control column, original classification chart, wide 3D. */
+.phase.after[hidden]{display:none!important;}
+.phase-columns{grid-template-columns:minmax(0,1fr);}
+.phase .condition-panel .inner-label{color:#7ccfe9;}
+.phase .correction-actions{display:contents;}
+.phase #saveStatus{display:none;}
+.phase .execution-panel{display:grid;grid-template-columns:1fr 1fr;}
+.phase .run-buttons{grid-column:1/-1;}
+.phase #adjustBothBtn{font-size:11px;}
+.phase .progress{grid-column:1/-1;}
+.phase #operationDetail{display:none;}
+@media(min-width:1200px){
+.desktop-workspace{grid-template-columns:minmax(380px,30%) minmax(0,1fr);grid-template-rows:54px minmax(0,1fr);gap:8px 12px;}
+.desktop-workspace>.input-panel{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;}
+.input-panel>.card-title{position:absolute;top:-10px;left:10px;background:#0c1016;padding:0 4px;font-size:12px;}
+.control-panel{display:block;min-height:0;}
+.phase-columns{height:100%;}
+.phase.before{grid-template-rows:24px 204px 96px minmax(0,1fr);gap:6px;}
+.phase .condition-panel .number-control:has(#highAdjustMin){top:66px;left:88px;}
+.phase .condition-panel .number-control:has(#lowAdjustMax){top:114px;left:88px;}
+.phase .condition-panel .inner-label{font-size:10px;left:0;width:82px;height:36px;line-height:16px;display:flex;align-items:center;}
+.phase .condition-panel .high-inner{top:66px;}
+.phase .condition-panel .low-inner{top:114px;}
+.phase .execution-panel{height:96px;grid-template-rows:32px 32px 24px;gap:4px 8px;}
+.phase-chart{grid-template-rows:minmax(0,1fr) 100px;}
+.phase .before-stats th,.phase .before-stats td{font-size:11px;}
+}
+@media(max-width:1199px){
+.desktop-workspace>.input-panel{margin-bottom:10px;}
+.phase .condition-panel{display:flex;flex-direction:column;gap:5px;}
+.phase .condition-panel .number-control{margin:0!important;}
+.phase-chart{min-height:360px;}
+}
+
+.heat-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;background:#07121d;border:1px solid #234358;border-radius:6px;padding:6px;}
+.heat-tools button{font-family:'Meiryo','メイリオ',sans-serif;background:#092338;color:#d5f5ff;border:1px solid #2e718e;border-radius:4px;padding:5px 8px;font-size:11px;min-height:28px;}
+.heat-tools button[aria-pressed=true]{background:#007cb0;border-color:#79e9ff;}
+.heat-tools button:disabled{opacity:.4;cursor:not-allowed;}
+.heat-tools label{display:flex;align-items:center;gap:4px;font-size:11px;}
+.heat-tools .number-control{flex:none;width:82px;}
+.heat-tools input[type=number]{height:30px;min-height:30px;width:82px;font-size:18px;padding-left:6px;}
+.heat-tools .number-steps button{height:50%;min-height:0;padding:0;font-size:10px;line-height:1;}
+#heatStatus{flex-basis:100%;font-size:10px;color:#a1c4d7;margin:0;line-height:1.4;}
+#heatSelectionBox{position:absolute;z-index:6;border:1px dashed #c4f6ff;background:#53dcff12;pointer-events:none;}
+#heatSelectionBox[hidden]{display:none;}
+#heatLegend{position:absolute;right:10px;top:10px;bottom:10px;z-index:4;width:114px;display:flex;flex-direction:column;align-items:center;gap:2px;background:#000b;border:1px solid #263a47;border-radius:5px;padding:5px;color:white;pointer-events:none;font-size:9px;}
+#heatLegend[hidden]{display:none;}
+#heatLegend strong{font-size:10px;}
+#heatLegend small{font-size:8px;}
+.heat-scale{position:relative;width:80px;flex:1;min-height:0;display:flex;}
+.heat-ticks{width:48px;display:flex;flex-direction:column;justify-content:space-between;text-align:right;padding-right:5px;font-size:9px;line-height:1;}
+.heat-gradient{width:22px;flex:none;}
+@media(max-height:760px){#heatLegend{font-size:8px;}.heat-ticks span:nth-child(even){visibility:hidden;}#heatLegend small{display:none;}}
+
+/* Reference palette: eight discrete colors, black outside the limits. */
+#heatLegend{width:144px;max-height:380px;box-sizing:border-box;gap:5px;}
+#heatLegend .heat-scale{width:100%;display:flex;flex-direction:column;flex:1;min-height:0;}
+.heat-band{display:grid;grid-template-columns:minmax(0,1fr) 28px;min-height:0;flex:1;align-items:stretch;}
+.heat-band span{display:flex;align-items:center;justify-content:flex-end;text-align:right;padding-right:8px;font-size:10px;line-height:1.1;color:white;}
+.heat-band i{display:block;border:1px solid #ffffff70;border-top:0;}
+.heat-band:first-child i{border-top:1px solid white;}
+#heatLegend small{font-size:9px;text-align:center;line-height:1.3;}
+@media(max-height:760px){#heatLegend{gap:2px;}.heat-band span{font-size:9px;}#heatLegend small{display:block;font-size:8px;}}
+
+.spec-tools,.sima-tools{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;padding:4px 6px;background:#07121d;border:1px solid #234358;border-radius:5px;font-size:11px;}
+.spec-tools label,.sima-tools label{display:flex;align-items:center;gap:4px;font-size:11px;white-space:nowrap;}
+.spec-tools .number-control{width:100px;flex:none;}.spec-tools input[type=number]{width:100px;height:30px;min-height:30px;font-size:18px;padding:3px 30px 3px 6px;}
+.spec-tools .number-steps button{min-height:0;padding:0;height:50%;font-size:10px;}
+.sima-tools input[type=range]{width:60px;height:20px;}.sima-tools input[type=color]{width:28px;height:24px;padding:1px;border:1px solid #356078;background:#081420;}
+#simaStatus,#specStatus{font-size:10px;color:#96c6d9;}#specStatus{color:#ffbc80;}
+#simaOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;}
+#heatLegend{width:224px;}.heat-band{grid-template-columns:minmax(0,1fr) 64px 26px;}.heat-band b{font-size:10px;font-weight:normal;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;white-space:nowrap;}
+@media(min-width:1200px){.desktop-workspace>.input-panel{grid-template-columns:repeat(3,minmax(0,1fr)) auto;}.input-panel .file-row{grid-template-columns:34px minmax(0,1fr);}.viewer-panel{gap:4px;}.viewer-telemetry{height:62px;min-height:62px;}}
+
+/* Three cases remain visible together at desktop sizes. */
+.phase.before .condition-panel[hidden],.execution-panel .run-buttons,.execution-panel .correction-actions{display:none!important;}
+.phase.before{grid-template-rows:24px 238px 76px minmax(0,1fr);gap:6px;}
+.case-inputs{min-width:0;}.case-inputs table{width:100%;table-layout:fixed;border-collapse:collapse;}
+.case-inputs th{font-size:11px;color:#bdeaff;text-align:left;font-weight:normal;white-space:nowrap;}
+.case-inputs th:first-child{width:100px;}.case-inputs td{padding:3px;}
+.case-inputs thead th{text-align:center;font-weight:bold;height:25px;}
+.case-inputs input[type=number]{height:34px;min-height:34px;font-size:21px;padding:2px 4px;width:100%;}
+.case-inputs button,.common-case-actions button,.case-switches button{background:#08283d;color:#ddf6ff;border:1px solid #249acc;border-radius:4px;padding:5px 6px;min-height:30px;font-size:11px;}
+.case-inputs button{width:100%;white-space:nowrap;}.case-inputs small{display:block;text-align:center;font-size:10px;color:#99bdcf;}
+.common-case-actions{display:flex;gap:8px;width:100%;}.common-case-actions button{flex:1;}
+.phase .execution-panel{display:flex;gap:4px;align-content:start;}.execution-panel .progress{width:100%;}.execution-panel #operationDetail{font-size:10px;}
+.case-switches{display:flex;align-items:center;gap:8px;font-size:11px;}.case-switches button[aria-pressed=true]{background:#007fb2;border-color:#87edff;box-shadow:0 0 8px #19bcff40;}
+.phase-chart{grid-template-rows:18px minmax(0,1fr) 100px;}#activeCaseTitle{font-size:11px;color:#93dfff;}
+.loading-overlay{inset:auto!important;right:16px!important;bottom:16px!important;width:auto!important;height:auto!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+.loading-card{width:320px!important;max-width:calc(100vw - 32px);padding:18px!important;background:#06111c!important;box-shadow:0 0 22px #13bfff35!important;}
+@media(min-width:1200px){.desktop-workspace{grid-template-columns:minmax(440px,36%) minmax(0,1fr);}.phase-chart{min-height:0;}.viewer-panel{grid-template-rows:auto auto auto minmax(100px,1fr) auto auto auto;}}
+@media(max-width:1199px){.phase.before{grid-template-rows:24px 238px 76px minmax(300px,1fr);}}
+
+.case-inputs input[type=number]{text-align:center;padding:2px!important;appearance:textfield;}
+.case-inputs input::-webkit-inner-spin-button{appearance:none;}
+.case-inputs th:first-child{width:90px;}.case-inputs td{padding:3px 2px;}
+.case-inputs button{font-size:10px;padding:4px 1px;}
+.heat-tools{display:none!important;}
+.history-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.history-top button{background:#082b42;border:1px solid #249dcc;color:#e5faff;border-radius:5px;padding:6px 12px;min-height:38px;font-size:12px;}
+.history-top #heatUndo,.history-top #heatRedo{min-width:100px;min-height:44px;font-size:18px;font-weight:bold;}
+.history-top button[aria-pressed=true]{background:#007da7;border-color:#a6efff;}
+#measureResults{font:11px/1.6 Meiryo,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;background:#07131e;border:1px solid #224459;border-radius:4px;padding:5px 8px;min-height:30px;}
+#measureOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:hidden;}
+@media(min-width:1200px){.desktop-workspace{grid-template-columns:minmax(520px,40%) minmax(0,1fr);}.viewer-panel{gap:3px;}.viewer-telemetry{height:48px;min-height:48px;}}
+
+#measureResults{flex:none;min-height:30px;}
+@media(min-width:1200px) and (max-height:850px){
+.viewer-panel .mouse-guide,.viewer-panel #selectionStatus,.viewer-panel #pivotStatus,.viewer-panel>p.hint-text{display:none;}
+.viewer-panel .viewer-stage{min-height:190px;}
+.viewer-panel .viewer-telemetry{height:38px;min-height:38px;}
+#measureResults{font-size:10px;line-height:1.4;padding:4px 6px;}
+}
+
+.case-switches{gap:5px;flex-wrap:wrap;}.case-switches button{padding:4px 6px;font-size:10px;}
+.spec-tools{flex:none;gap:3px 7px;}.spec-tools>strong{display:none;}
+.preset-label{width:100%;}.preset-label select{flex:1;min-width:0;background:#071a28;color:#e1f6ff;border:1px solid #28708e;border-radius:4px;padding:3px;font:11px Meiryo;}
+#specComment{font:10px/1.4 Meiryo;color:#afe6ff;flex:1;min-width:160px;}
+@media(min-width:1200px) and (max-height:850px){
+.viewer-panel .viewer-telemetry{display:none;}
+.viewer-toolbar{gap:3px;}.viewer-toolbar label{font-size:10px;}.viewer-toolbar button,.viewer-toolbar select{font-size:10px;padding:3px 5px;}.viewer-toolbar input[type=range]{width:50px;}
+.viewer-panel .viewer-stage{min-height:170px;}
+}
+
+/* Keep internal status targets for error handling, remove their display space. */
+.viewer-panel .viewer-telemetry,.viewer-panel #viewerStatus,.viewer-panel .mouse-guide,.viewer-panel #selectionStatus,.viewer-panel #pivotStatus,.viewer-panel>p.hint-text{display:none!important;}
+.rotation-pin{width:2px;height:26px;border:0;border-radius:0;background:#30C7FF;transform:translate(-50%,-100%);box-shadow:0 0 6px #30c7ff80;}
+.rotation-pin::before,.rotation-pin::after,.rotation-pin span{display:none!important;content:none!important;}
+.case-inputs input[type=number]{height:30px;min-height:30px;}
+.case-inputs td{padding:2px;}.case-inputs .save-stat-row th{font-size:10px;}
+.case-inputs .save-stat-row td{text-align:center;font-size:12px;color:#bdefff;height:20px;line-height:16px;border-top:1px solid #143447;}
+.phase.before{grid-template-rows:24px 280px 68px minmax(0,1fr);}
+.phase-chart{grid-template-rows:18px minmax(0,1fr) 80px;}.phase .before-stats{height:80px;}
+@media(min-width:1200px){.desktop-workspace{grid-template-columns:minmax(520px,38%) minmax(0,1fr);}}
+/* Light engineering console: input matrix, properties, then the 3D viewport. */
+:root{color-scheme:light;--text-main:#263747;--text-muted:#647687;}
+html,body,.app-bg{background:#edf1f5!important;color:#263747!important;}
+.app-header{border-color:#bac8d4!important;}.logo-text,.app-header h1{color:#233a4a!important;}.logo-caption,.app-footer{color:#627588!important;}
+.card,.phase,.property-toolbar,.input-panel,.viewer-panel{background:#fff!important;border:1px solid #becbd6!important;box-shadow:0 2px 8px #213b5010!important;border-radius:7px!important;color:#263747!important;}
+.phase h2,.card-title,.property-toolbar h2{color:#28485c!important;border-color:#d3dce4!important;}
+.input-panel>.card-title{background:#edf1f5!important;}
+label,.case-inputs th,.phase .condition-panel label,.hint-text{color:#405c70!important;}
+button,.btn-primary,.btn-outline,.btn-ghost,#startButton,.case-switches button,.history-top button,.common-case-actions button,.case-inputs button,#swapXYButton{background:#e9eff4!important;border:1px solid #a4b9c9!important;color:#294e65!important;box-shadow:none!important;}
+button:hover{background:#dce9f3!important;}
+button[aria-pressed=true],#runCases{background:#28759a!important;border-color:#216284!important;color:#fff!important;}
+button:disabled{opacity:.42;}
+input,select,input[type=file],.phase input[type=number],.viewer-toolbar select,.preset-label select{background:#f7f9fb!important;border:1px solid #b6c5d1!important;color:#243e50!important;}
+input::file-selector-button{background:#dfe8ef!important;color:#29495e!important;border-color:#b4c7d4!important;}
+.number-steps button{background:#d9e6ef!important;color:#315d79!important;border-color:#b7cad8!important;}
+.spec-tools,.sima-tools,#measureResults{background:#f2f5f8!important;border-color:#cbd6df!important;color:#344f61!important;}
+#specComment,#gridInfo,#simaStatus,#activeCaseTitle,.progress-label,.progress-percent,.phase .progress-label,.phase .hint-text{color:#426279!important;}
+.case-inputs .save-stat-row td{color:#315d77!important;border-color:#e0e7ed!important;}
+.phase-chart,.phase .summary-panel{background:#f8fafc!important;border-color:#d1dce5!important;color:#344f61!important;}
+.category-stats th,.category-stats td{color:#364e60!important;border-color:#d8e2ea!important;}
+.viewer-panel{border-top:2px solid #5994b5!important;}
+.viewer-stage,.viewer-stage #viewer3d{background:#f5f7fa!important;border-color:#d1dce5!important;}
+#viewerEmpty{color:#687f8e!important;}
+#heatLegend{background:#ffffffee!important;border-color:#b3c7d5!important;color:#263747!important;box-shadow:0 1px 5px #203a5015;}
+#heatLegend span,#heatLegend b,#heatLegend small{color:#263747!important;}
+.loading-card{background:#f4f8fb!important;color:#294e65!important;border-color:#8bb4ce!important;}.loading-card strong,.loading-card p{color:#31556f!important;}
+.toast{background:#e4f1fa!important;color:#28566f!important;}
+#correctCases{display:none!important;}
+.phase.before{grid-template-rows:24px 280px 58px minmax(0,1fr)!important;}
+.case-inputs th:first-child{width:83px!important;}.case-inputs th{font-size:9px!important;}.case-inputs td{padding:2px 1px;}.case-inputs input[type=number]{font-size:19px!important;}
+.case-inputs button{font-size:9px!important;}.case-inputs small{font-size:9px!important;color:#5d7485!important;}
+.common-case-actions{width:100%;}.phase .execution-panel{height:58px!important;}
+.chart-with-legend{display:grid;grid-template-columns:minmax(0,1fr) 72px;min-height:0;align-items:center;}
+.chart-with-legend #beforeChart{width:100%;height:100%;min-height:0;}
+.chart-side-legend{display:flex;flex-direction:column;gap:8px;font-size:11px;color:#3b5264;}.chart-side-legend strong{font-weight:normal;}.chart-side-legend span{white-space:nowrap;}.chart-side-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;}
+.property-toolbar{display:flex;flex-direction:column;min-height:0;gap:6px;padding:8px;overflow:auto;}
+.property-toolbar h2{font-size:13px;line-height:22px;margin:0;}
+.property-toolbar .case-switches{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;}.property-toolbar .case-switches>span{grid-column:1/-1;}.property-toolbar #viewZeroCase{grid-column:1/-1;}
+.property-toolbar .case-switches button{min-height:24px;padding:2px;font-size:10px;}
+.property-toolbar .history-top{display:grid;grid-template-columns:1fr 1fr;gap:4px;}.property-toolbar .history-top #heatUndo,.property-toolbar .history-top #heatRedo{min-width:0;min-height:34px;font-size:16px;padding:3px 5px;}.property-toolbar .history-top button{min-height:26px;padding:3px 4px;}
+.property-toolbar .viewer-toolbar{gap:4px;flex:none;}.property-toolbar .viewer-toolbar label{font-size:10px;min-height:23px;}.property-toolbar .viewer-toolbar button,.property-toolbar .viewer-toolbar select{min-height:23px;padding:3px;font-size:10px;}.property-toolbar .z-controls{flex-wrap:wrap;}
+.property-toolbar .spec-tools{padding:4px;gap:4px;}.property-toolbar .spec-tools label{font-size:10px;}.property-toolbar .spec-tools .number-control{width:70px;}.property-toolbar .spec-tools input[type=number]{width:70px;font-size:17px;}.property-toolbar .preset-label{display:block;width:100%;}.property-toolbar .preset-label select{display:block;width:100%;max-width:100%;font-size:10px;}.property-toolbar #specComment{font-size:9px;min-width:0;flex-basis:100%;}
+.grid-mode{font-size:10px;display:flex;flex-direction:column;gap:3px;}.grid-mode select{width:100%;font:11px Meiryo;padding:4px;border-radius:4px;}#gridInfo{font-size:9px;line-height:1.4;}
+.property-toolbar details{flex:none;font-size:10px;color:#44657d;}.property-toolbar summary{cursor:pointer;padding:3px;}.property-toolbar .sima-tools{margin-top:4px;}.property-toolbar #measureResults{font-size:9px;line-height:1.4;min-height:0;padding:4px;}
+@media(min-width:1200px){.desktop-workspace{grid-template-columns:minmax(340px,28%) 250px minmax(0,1fr)!important;}.viewer-panel{grid-column:3;grid-row:2;}.property-toolbar{grid-column:2;grid-row:2;}.control-panel{grid-column:1;grid-row:2;}.viewer-stage{min-height:180px!important;}.viewer-panel>.card-title{font-size:12px;}.phase .before-stats th,.phase .before-stats td{font-size:9px!important;}}
+@media(max-width:1199px){.property-toolbar{max-height:none;overflow:visible;}.viewer-panel{min-height:500px!important;}.phase.before{min-height:550px;}}
+html,body,button,input,select,table,span,a{ text-shadow:none!important; }
+input,select{box-shadow:none!important;}.app-header a{color:#315c78!important;background:#e5edf3!important;}
+.property-toolbar{gap:4px;}.property-toolbar h2{line-height:18px;}
+.property-toolbar #viewZeroCase{grid-column:auto;}
+.property-toolbar .spec-tools label{gap:2px;font-size:9px;}
+.property-toolbar .spec-tools .number-control,.property-toolbar .spec-tools input[type=number]{width:62px;}
+.property-toolbar .spec-tools input[type=number]{height:26px;min-height:26px;font-size:16px;}
+.display-settings .viewer-toolbar{padding:5px 0;}
+.phase.before{grid-template-rows:24px 264px 44px minmax(0,1fr)!important;}
+.case-inputs input[type=number]{height:26px;min-height:26px;}
+.phase .execution-panel{height:44px!important;}
+.chart-with-legend{overflow:hidden;}.chart-side-legend{font-size:10px;line-height:14px;gap:3px;min-height:0;}
+.phase-chart{grid-template-rows:18px minmax(70px,1fr) 80px!important;}
+.property-toolbar .spec-tools .number-control,.property-toolbar .spec-tools input[type=number]{width:68px;}
+.property-toolbar .spec-tools input[type=number]{padding:1px 24px 1px 3px!important;font-size:15px;}
+.property-toolbar .spec-tools .number-steps{width:20px;}
+.phase.before{grid-template-rows:24px 264px 50px minmax(0,1fr)!important;}
+.phase .execution-panel{height:50px!important;}
+.common-case-actions button{min-height:26px;padding:3px 6px!important;}
+.phase .progress-ring{width:18px;height:18px;}.phase .progress{line-height:18px;}
+
+body{font-size:14px;}
+.case-inputs th{font-size:11px!important;font-weight:700!important;line-height:1.3;}
+.case-inputs thead th{font-size:11px!important;}
+.case-inputs th:first-child{width:86px!important;}
+.case-inputs input[type=number]{font-size:20px!important;height:28px;min-height:28px;}
+.case-inputs .save-stat-row th{font-size:11px!important;font-weight:700!important;}
+.case-inputs .save-stat-row td{font-size:13px;}.case-inputs button,.case-inputs small{font-size:10px!important;}
+.phase h2,.property-toolbar h2{font-size:14px!important;}
+.grid-mode,.property-toolbar details,.property-toolbar summary{font-size:11px;}
+.grid-mode select,.property-toolbar .case-switches button,.property-toolbar .viewer-toolbar label,.property-toolbar .viewer-toolbar button,.property-toolbar .viewer-toolbar select{font-size:11px;}
+.property-toolbar .spec-tools label,.property-toolbar .preset-label select,.property-toolbar #specComment,.property-toolbar #measureResults,#gridInfo{font-size:10px;}
+.chart-side-legend{font-size:11px;}.phase .before-stats th,.phase .before-stats td{font-size:10px!important;}
+#heatLegend{font-size:12px;font-weight:700;}
+#heatLegend strong{font-size:12px;font-weight:700;}
+#heatLegend .heat-band span,#heatLegend .heat-band b{font-size:12px!important;font-weight:700!important;}
+#heatLegend small{font-size:10.8px!important;font-weight:700;}
+#heatLegend{width:242px;}
+.chart-side-legend,.before-stats th,.before-stats td:first-child,.case-inputs button{font-weight:700!important;}
+@media(min-width:1200px){.desktop-workspace{grid-template-columns:minmax(360px,28%) 270px minmax(0,1fr)!important;}}
+</style></head>
+<body><div id="processingOverlay" class="loading-overlay" role="status" aria-live="polite" hidden><div class="loading-card"><div class="main-container"><svg class="loader" viewBox="0 0 460 240" aria-hidden="true"><path class="trace-bg" d="M 10 20 H 100 L 140 60 V 90 H 180"/><path class="trace-flow yellow" pathLength="438" style="animation-delay:-0.0s!important" d="M 10 20 H 100 L 140 60 V 90 H 180"/><path class="trace-bg" d="M 10 100 H 110 L 140 120 H 180"/><path class="trace-flow blue" pathLength="438" style="animation-delay:-0.37s!important" d="M 10 100 H 110 L 140 120 H 180"/><path class="trace-bg" d="M 10 210 H 90 L 130 170 V 150 H 180"/><path class="trace-flow green" pathLength="438" style="animation-delay:-0.74s!important" d="M 10 210 H 90 L 130 170 V 150 H 180"/><path class="trace-bg" d="M 450 20 H 360 L 320 60 V 90 H 280"/><path class="trace-flow purple" pathLength="438" style="animation-delay:-1.1099999999999999s!important" d="M 450 20 H 360 L 320 60 V 90 H 280"/><path class="trace-bg" d="M 450 120 H 280"/><path class="trace-flow red" pathLength="438" style="animation-delay:-1.48s!important" d="M 450 120 H 280"/><path class="trace-bg" d="M 450 210 H 370 L 330 170 V 150 H 280"/><path class="trace-flow blue" pathLength="438" style="animation-delay:-1.85s!important" d="M 450 210 H 370 L 330 170 V 150 H 280"/><path class="trace-bg" d="M 230 0 V 70"/><path class="trace-flow green" pathLength="438" style="animation-delay:-2.2199999999999998s!important" d="M 230 0 V 70"/><path class="trace-bg" d="M 230 240 V 170"/><path class="trace-flow yellow" pathLength="438" style="animation-delay:-2.59s!important" d="M 230 240 V 170"/><rect class="chip-pin" x="172" y="88" width="8" height="5"/><rect class="chip-pin" x="172" y="108" width="8" height="5"/><rect class="chip-pin" x="172" y="128" width="8" height="5"/><rect class="chip-pin" x="172" y="148" width="8" height="5"/><rect class="chip-pin" x="280" y="88" width="8" height="5"/><rect class="chip-pin" x="280" y="108" width="8" height="5"/><rect class="chip-pin" x="280" y="128" width="8" height="5"/><rect class="chip-pin" x="280" y="148" width="8" height="5"/><rect class="chip-body" x="180" y="70" width="100" height="100"/><text class="chip-text" x="230" y="125" text-anchor="middle" font-size="16">Pointoff</text></svg></div><strong id="processingTitle">分類しています</strong><p id="processingProgress">処理準備中…</p><button id="processingCancel" type="button">処理を中止</button></div></div><div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite" hidden><div class="loading-card"><div class="loadingspinner" aria-hidden="true"><div id="square1"></div><div id="square2"></div><div id="square3"></div><div id="square4"></div><div id="square5"></div></div><strong>ファイルを読み込んでいます</strong><p>しばらくお待ちください</p><button id="loadingCancel" type="button">処理を中止</button></div></div><div class="app-bg"><div class="app-shell">
+<header class="app-header"><div class="app-title"><div class="logo-mark">P</div><div class="logo-text"><h1>Pointoff</h1><p class="logo-caption">LandXML × LAS 高さ差分類・補正</p></div></div><div class="header-actions"><span class="badge">大容量LAS・1031-r14</span><a href="使い方.txt" target="_blank" rel="noopener">使い方</a></div></header>
+<section id="errorNotice" class="error-notice" role="alert" aria-live="assertive" hidden><div><strong>エラーが発生しました</strong><p id="errorMessage"></p></div><button id="dismissError" type="button">閉じる</button></section>
+<main class="desktop-workspace"><section class="card glass input-panel"><h2 class="card-title">入力ファイル</h2><div class="file-row"><label for="landxmlInput">XML</label><input type="file" id="landxmlInput" accept=".xml,.landxml"></div><div class="file-row"><label for="lasInput">LAS</label><input type="file" id="lasInput" accept=".las"></div><div class="file-row"><label for="simaInput">SIMA</label><input id="simaInput" type="file" accept=".sim,.sima,.txt"></div><div class="swap-row"><button id="swapXYButton" title="LASのX・Yを交換し、3D・分類・保存に反映します" class="btn-outline" type="button" aria-pressed="false" disabled>LAS X・Y入替：OFF</button><span>3D・分類・保存に反映</span></div></section><div class="control-panel">
+
+
+
+
+
+
+<div class="phase-columns"><section class="phase before"><h2>点群の分類・修正（mm）</h2><section class="card glass condition-panel"><h2 class="card-title">判定条件 <small>mm</small></h2><label for="highTolerance">高いNG ＞</label><input type="number" id="highTolerance" value="75"><label class="inner-label high-inner" for="highAdjustMin">高いNG 補正値</label><input id="highAdjustMin" aria-label="高いNGの補正範囲の値1" type="number" value="60"><label class="inner-label low-inner" for="lowAdjustMax">低いNG 補正値</label><input id="lowAdjustMax" aria-label="低いNGの補正範囲の値2" type="number" value="-60"><label for="lowTolerance">低いNG ＜</label><input type="number" id="lowTolerance" value="-75"></section><section class="card glass execution-panel"><div class="run-buttons"><button id="startButton" class="btn-primary" type="button">分類開始</button><button id="cancelButton" class="btn-outline" type="button" hidden>中止</button></div><div class="correction-actions"><button id="adjustBothBtn" class="btn-primary" type="button">修正（高いNG・低いNG）</button><button id="downloadAll" class="btn-primary" type="button">点群保存</button><p id="saveStatus" class="hint-text" role="status">分類後に保存できます。</p></div><div class="progress"><svg class="progress-ring" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="54"/><circle id="progressCircle" class="bar" cx="60" cy="60" r="54"/></svg><div class="progress-info"><span id="progressText" class="progress-label">待機中</span><span id="progressPercent" class="progress-percent">0%</span></div></div><p id="operationDetail" class="hint-text" role="status"></p></section><div class="phase-chart"><canvas id="beforeChart" width="900" height="700"></canvas><table class="category-stats before-stats" aria-label="分類前の点数と高さ差の平均値・最大値・最小値（mm、設計外を除く）"><thead><tr><th scope="col">分類</th><th scope="col">点数</th><th scope="col">平均値</th><th scope="col">最大値</th><th scope="col">最小値</th></tr></thead><tbody><tr><th scope="row"><i class="legend-color legend-high"></i>高いNG</th><td id="highBeforeCount">0</td><td id="highMeanDiff">—</td><td id="highMaxDiff">—</td><td id="highMinDiff">—</td></tr><tr><th scope="row"><i class="legend-color legend-ok"></i>OK</th><td id="okBeforeCount">0</td><td id="okMeanDiff">—</td><td id="okMaxDiff">—</td><td id="okMinDiff">—</td></tr><tr><th scope="row"><i class="legend-color legend-low"></i>低いNG</th><td id="lowBeforeCount">0</td><td id="lowMeanDiff">—</td><td id="lowMaxDiff">—</td><td id="lowMinDiff">—</td></tr></tbody></table></div></section><section class="phase after" hidden><h2>② 補正後</h2><section class="card glass results-panel"><div class="results-heading"><h2 class="card-title">分類結果</h2><span>補正範囲（mm・順不同）</span></div><div class="correction-ranges"><div class="result-row high"><div class="result-name">高いNG<strong id="highCount">0</strong></div><div class="row-adjust"><div class="range-row"><input id="highAdjustMax" aria-label="高いNGの補正範囲の値2" type="number" value="75"><span class="range-divider">〜</span></div><button id="adjustHighBtn" class="btn-outline" type="button">修正</button></div><button id="downloadHigh" class="btn-ghost" type="button" title="高いNGのLASを保存">保存</button></div><div class="result-row ok"><div class="result-name">OK＋設計外<strong id="okCount">0</strong></div><div class="row-adjust"><span class="outside-note">設計外を含む</span></div><button id="downloadOk" class="btn-ghost" type="button" title="OK＋設計外のLASを保存">保存</button></div><div class="result-row low"><div class="result-name">低いNG<strong id="lowCount">0</strong></div><div class="row-adjust"><div class="range-row"><span class="range-divider">〜</span><input id="lowAdjustMin" aria-label="低いNGの補正範囲の値1" type="number" value="-75"></div><button id="adjustLowBtn" class="btn-outline" type="button">修正</button></div><button id="downloadLow" class="btn-ghost" type="button" title="低いNGのLASを保存">保存</button></div></div></section><section class="card glass summary-panel"><div class="chart-section"><div class="chart-header"><h3>比率・高さ差 <small>設計外を除く ／ mm</small></h3></div><div class="chart-body"><canvas id="ratioChart" width="900" height="700" aria-label="設計外を除く分類比率の円グラフ"></canvas></div></div><table class="category-stats after-stats" aria-label="補正後の統合集計、設計外を除く"><thead><tr><th>統合点数</th><th>平均値</th><th>最大値</th><th>最小値</th></tr></thead><tbody><tr><td id="afterCount">0</td><td id="afterMean">—</td><td id="afterMax">—</td><td id="afterMin">—</td></tr></tbody></table></section></section></div></div><section class="card glass viewer-panel">
+          <h2 class="card-title">3D表示 — 点群・LandXML（Z倍率は表示のみ）</h2>
+          <div class="viewer-toolbar">
+            <label class="color-selector">点群色 <select id="cloudColorMode"><option value="heatmap">出来形ヒートマップ</option><option value="classification">分類色</option><option value="original" selected>オリジナル色</option></select></label><label><input id="showCloud" type="checkbox" checked /> 点群</label>
+            <label><input id="showTin" type="checkbox" checked /> XML（設計面）</label>
+            <label>点の大きさ <input id="pointSize" type="range" min="1" max="8" value="1" /></label>
+            <span class="z-controls">Z倍率 <button type="button" data-z-scale="1" aria-pressed="true">1倍</button><button type="button" data-z-scale="3" aria-pressed="false">3倍</button><button type="button" data-z-scale="5" aria-pressed="false">5倍</button><button type="button" data-z-scale="10" aria-pressed="false">10倍</button></span><button id="fitView" class="btn-outline" type="button">全体表示</button>
+            <button id="topView" class="btn-outline" type="button">真上</button>
+            <button id="zoomIn" class="btn-outline" type="button" aria-label="拡大">＋</button>
+            <button id="zoomOut" class="btn-outline" type="button" aria-label="縮小">−</button>
+          </div>
+<div class="spec-tools"><strong>ヒートマップ規格値</strong><label>上限（mm）<input id="specHigh" type="number" value="150" min="0.001" step="1"></label><label>下限（mm）<input id="specLow" type="number" value="-150" max="-0.001" step="1"></label><span id="specStatus" role="status"></span></div><section class="heat-tools" aria-label="ヒートマップ範囲編集"><button id="heatPrepare" type="button">ヒートマップ作成</button><button id="heatSelect" type="button" aria-pressed="false">□ 範囲選択</button><label>刻み（mm）<input id="heatStep" type="number" value="1" min="0.001" step="1"></label><button id="heatUp" type="button">＋ 上げる</button><button id="heatDown" type="button">− 下げる</button><button id="heatUndo" type="button">戻る</button><button id="heatRedo" type="button">進む</button><button id="heatClear" type="button">編集をすべて戻す</button><p id="heatStatus" role="status">XMLとLASを読み込み、ヒートマップを作成してください。</p></section><div class="sima-tools"><label><input id="showSima" type="checkbox" checked> SIMA点</label><label><input id="showSimaNames" type="checkbox" checked> 点名</label><label>点サイズ<input id="simaPointSize" type="range" min="1" max="16" value="5"></label><label>文字サイズ<input id="simaFontSize" type="range" min="8" max="36" value="14"></label><label>点色<input id="simaPointColor" type="color" value="#ff5bda"></label><label>点名色<input id="simaNameColor" type="color" value="#003366"></label><label><input id="simaSwap" type="checkbox"> X・Y入替</label><span id="simaStatus">SIMA未読込</span></div><div class="viewer-stage"><canvas id="simaOverlay" aria-label="SIMA座標点と白縁取りの点名"></canvas><div id="heatSelectionBox" hidden></div><aside id="heatLegend" aria-label="面への垂直距離の判定値に対する割合"><strong>出来形（％）</strong><div class="heat-scale"></div><small id="heatReference"></small><small>灰：設計外・未計算</small></aside>
+            <canvas id="viewer3d" tabindex="0" aria-label="点群とXMLの3D表示。左クリックで選択、右ドラッグでピンを中心に回転、ホイールドラッグで移動、ホイール回転で拡大縮小"></canvas>
+            <div id="rotationPin" class="rotation-pin" aria-label="回転中心のピン" hidden></div>
+            <div id="selectionMarker" class="selection-marker" aria-label="選択位置" hidden></div>
+            <div id="viewerEmpty">LASまたはLandXMLを選択すると3D表示します</div>
+          </div>
+          <p id="viewerStatus" class="hint-text" role="status">未読込</p>
+          <div class="mouse-guide"><span>左クリック：選択</span><span>右ドラッグ：ピンを中心に回転</span><span>ホイールドラッグ：移動</span><span>Ctrl＋ホイールドラッグ：低速ズーム（上へ拡大・下へ縮小）</span><span>ホイール：奥側で拡大・手前で縮小</span></div>
+          <p id="selectionStatus" class="selection-status" role="status">左クリックで点群の表示点・XML面を選択できます。</p>
+          <p id="pivotStatus" class="selection-status" role="status">回転中心：右クリックした位置にピンを置きます。</p>
+          <p class="hint-text">ヒートマップ：XY位置のTIN面に垂直な距離。上＋／下−。計測は表示点・XML面・SIMA点を選択。表は分類時の高さ差。</p>
+        <div class="viewer-telemetry"><section class="card glass log-panel"><h2 class="card-title">処理ログ</h2><pre id="logArea" class="log" tabindex="0"></pre></section></div></section></main>
+<footer class="app-footer"><span>非圧縮LAS 0〜3・6〜8 ／ LandXML</span><span>保存：PC版Chrome・Edge ／ 3億点向け分割処理 ／ 一時保存領域を使用</span></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div></div></div>
+<script>/* Offline WebGL viewer. Z is up; coordinates are centered in double precision
+   before conversion to GPU floats to preserve survey-coordinate precision. */
+class PointoffViewer {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.cloud = []; this.tin = null; this.layers = [];
+    this.yaw = -0.6; this.pitch = 0.85; this.zoom = 1; this.zScale = 1;
+    this.pan = [0, 0]; this.pending = false;
+    this.center = [0,0,0]; this.size = 1; this.depthShift = 0;
+    this.pivot = null; this.selected = null;
+    const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+    if (!gl) throw new Error('3D表示を開始できません。ブラウザのハードウェアアクセラレーションを有効にして再読込してください。');
+    this.gl = gl;
+    const shader = (type, source) => {
+      const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error('3D描画プログラムの初期化に失敗しました。');
+      return s;
+    };
+    const vs = shader(gl.VERTEX_SHADER, `
+      attribute vec3 position; attribute vec3 color;
+      uniform vec2 angle; uniform vec2 viewport; uniform vec2 pan;
+      uniform float zScale; uniform float zoom; uniform float pointSize; uniform float depthShift; varying vec3 vColor;
+      void main() {
+        float x = cos(angle.x)*position.x - sin(angle.x)*position.y;
+        float y = sin(angle.x)*position.x + cos(angle.x)*position.y;
+        float screenY = cos(angle.y)*y + sin(angle.y)*position.z*zScale;
+        float depth = -sin(angle.y)*y + cos(angle.y)*position.z*zScale;
+        gl_Position = vec4((x*zoom + pan.x)/viewport.x, (screenY*zoom + pan.y)/viewport.y, -(depth+depthShift)*0.1/max(1.0,zScale), 1.0);
+        gl_PointSize = pointSize; vColor = color;
+      }`);
+    const fs = shader(gl.FRAGMENT_SHADER, `precision mediump float; varying vec3 vColor;
+      void main() { gl_FragColor = vec4(vColor, 1.0); }`);
+    this.program = gl.createProgram(); gl.attachShader(this.program, vs); gl.attachShader(this.program, fs);
+    gl.linkProgram(this.program);
+    if (!gl.getProgramParameter(this.program, gl.LINK_STATUS)) throw new Error('3D描画プログラムの接続に失敗しました。');
+    gl.deleteShader(vs); gl.deleteShader(fs);
+    this.locations = {};
+    for (const name of ['angle', 'viewport', 'pan', 'zoom', 'pointSize', 'depthShift', 'zScale']) this.locations[name] = gl.getUniformLocation(this.program, name);
+    this.position = gl.getAttribLocation(this.program, 'position'); this.color = gl.getAttribLocation(this.program, 'color');
+    gl.clearColor(.96, .97, .98, 1); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    canvas.addEventListener('webglcontextlost', e => {
+      e.preventDefault(); this.lost = true;
+      reportError(new Error('3D描画が中断されました。ページを再読込してファイルを選び直してください。'), '3D表示');
+    });
+    let drag = null;
+    canvas.addEventListener('contextmenu', e => e.preventDefault());
+    canvas.addEventListener('pointerdown', e => {
+      if (drag || ![0,1,2].includes(e.button)) return;
+      e.preventDefault(); canvas.focus({preventScroll:true});
+      const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+      if(e.button===2)this.setPivotAt(x,y);
+      drag = { id:e.pointerId, x:e.clientX, y:e.clientY, startX:e.clientX, startY:e.clientY, button:e.button, moved:false };
+      canvas.setPointerCapture(e.pointerId);
+      canvas.style.cursor=e.button===2?'grabbing':e.button===1?'move':'crosshair';
+    });
+    canvas.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if(Math.hypot(e.clientX-drag.startX,e.clientY-drag.startY)>3)drag.moved=true;
+      if (drag.button===1 && e.ctrlKey) this.changeZoom(Math.exp(-dy*0.002));
+      else if (drag.button===1) { const unit = 2 / Math.min(canvas.clientWidth, canvas.clientHeight); this.pan[0] += dx * unit; this.pan[1] -= dy * unit; }
+      else if(drag.button===2) this.orbit(dx*0.0016,dy*0.0016);
+      drag.x = e.clientX; drag.y = e.clientY; this.requestDraw();
+    });
+    canvas.addEventListener('pointerup', e => {
+      if(!drag || e.pointerId!==drag.id)return;
+      if(drag.button===0 && !drag.moved){const r=canvas.getBoundingClientRect();this.selected=this.pick(e.clientX-r.left,e.clientY-r.top);recordMeasurement(this.selected);this.describeSelection();this.requestDraw();}
+      drag=null;canvas.style.cursor='crosshair';
+    });
+    for (const event of ['pointercancel', 'lostpointercapture']) canvas.addEventListener(event, () => { drag = null;canvas.style.cursor='crosshair'; });
+    canvas.addEventListener('wheel', e => { e.preventDefault(); if(e.deltaY){const rect=canvas.getBoundingClientRect();this.changeZoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-rect.left,e.clientY-rect.top);} }, { passive: false });
+    canvas.addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', '+', '-', 'Home'].includes(e.key)) return;
+      e.preventDefault();
+      if (e.key === 'Home') this.fit();
+      else if (e.key === '+' || e.key === '-') this.changeZoom(e.key === '+' ? 1.2 : 1 / 1.2);
+      else this.orbit(e.key === 'ArrowLeft' ? -0.1 : e.key === 'ArrowRight' ? 0.1 : 0,e.key === 'ArrowUp' ? -0.1 : e.key === 'ArrowDown' ? 0.1 : 0);
+      this.requestDraw();
+    });
+    for (const id of ['showCloud', 'showTin', 'pointSize']) document.getElementById(id).addEventListener('input', () => this.requestDraw());
+    document.getElementById('fitView').addEventListener('click', () => this.fit());
+    document.getElementById('topView').addEventListener('click', () => { this.orbit(-this.yaw,-this.pitch);this.requestDraw(); });
+    document.getElementById('zoomIn').addEventListener('click', () => this.changeZoom(1.3));
+    document.getElementById('zoomOut').addEventListener('click', () => this.changeZoom(1 / 1.3));
+    for(const button of document.querySelectorAll('[data-z-scale]'))button.addEventListener('click',()=>{
+      this.zScale=Number(button.dataset.zScale);this.pivot=null;this.selected=null;this.depthShift=0;
+      for(const b of document.querySelectorAll('[data-z-scale]'))b.setAttribute('aria-pressed',String(b===button));
+      this.describeSelection();this.requestDraw();
+    });
+    document.getElementById('cloudColorMode').addEventListener('change',()=>{this.updateCloudColors();updateHeatLegend();});
+    this.observer = new ResizeObserver(() => this.requestDraw()); this.observer.observe(canvas);
+    this.requestDraw();
+  }
+  changeZoomAt(factor,x,y) {
+    const old=this.zoom,next=Math.max(.05,Math.min(100,old*factor));
+    const unit=Math.min(this.canvas.clientWidth,this.canvas.clientHeight)/2;if(!unit||!Number.isFinite(next))return;
+    const sx=(x-this.canvas.clientWidth/2)/unit,sy=-(y-this.canvas.clientHeight/2)/unit,ratio=next/old;
+    this.pan=[sx-(sx-this.pan[0])*ratio,sy-(sy-this.pan[1])*ratio];
+    this.zoom=next;this.requestDraw();
+  }
+  changeZoom(factor) { this.zoom = Math.max(0.05, Math.min(100, this.zoom * factor)); this.requestDraw(); }
+  fit() { this.yaw = -0.6; this.pitch = 0.85; this.pan = [0, 0]; this.zoom = 1;this.depthShift=0;this.pivot=null;this.selected=null;this.describeSelection();this.requestDraw(); }
+  rotated(p){
+    const a=(p.x-this.center[0])/this.size,b=(p.y-this.center[1])/this.size,c=(p.z-this.center[2])/this.size*this.zScale;
+    const x=Math.cos(this.yaw)*a-Math.sin(this.yaw)*b,y=Math.sin(this.yaw)*a+Math.cos(this.yaw)*b;
+    return [x,Math.cos(this.pitch)*y+Math.sin(this.pitch)*c,-Math.sin(this.pitch)*y+Math.cos(this.pitch)*c];
+  }
+  project(p){const q=this.rotated(p),unit=Math.min(this.canvas.clientWidth,this.canvas.clientHeight)/2;return {x:this.canvas.clientWidth/2+(q[0]*this.zoom+this.pan[0])*unit,y:this.canvas.clientHeight/2-(q[1]*this.zoom+this.pan[1])*unit,depth:q[2]+this.depthShift};}
+  unproject(x,y,depth){
+    const unit=Math.min(this.canvas.clientWidth,this.canvas.clientHeight)/2;
+    const a=((x-this.canvas.clientWidth/2)/unit-this.pan[0])/this.zoom,b=(-(y-this.canvas.clientHeight/2)/unit-this.pan[1])/this.zoom,c=depth-this.depthShift;
+    const yy=Math.cos(this.pitch)*b-Math.sin(this.pitch)*c,zz=Math.sin(this.pitch)*b+Math.cos(this.pitch)*c;
+    return {x:this.center[0]+(Math.cos(this.yaw)*a+Math.sin(this.yaw)*yy)*this.size,y:this.center[1]+(-Math.sin(this.yaw)*a+Math.cos(this.yaw)*yy)*this.size,z:this.center[2]+zz*this.size/this.zScale,kind:'表示平面'};
+  }
+  pick(x,y){
+    let hit=null,bestDepth=-Infinity,bestDistance=Infinity;
+    const radius=Math.max(7,Number(document.getElementById('pointSize').value)/2+3);
+    if(document.getElementById('showCloud').checked)for(const p of this.cloud){
+      const s=this.project(p),distance=Math.hypot(s.x-x,s.y-y);
+      if(Math.abs(s.depth)>10*this.zScale || distance>radius)continue;
+      if(distance<bestDistance-0.5 || (Math.abs(distance-bestDistance)<0.5 && s.depth>bestDepth)){hit={x:p.x,y:p.y,z:p.z,kind:'点群（表示点）',index:p.index};bestDistance=distance;bestDepth=s.depth;}
+    }
+    // Prefer a visible point under the pointer; otherwise intersect the displayed TIN.
+    if(hit)return hit;
+    if(this.tin && document.getElementById('showTin').checked){
+      const step=Math.max(1,Math.ceil(this.tin.triangles.length/100000)),projected=new Map();
+      const screen=id=>{if(!projected.has(id))projected.set(id,this.project(this.tin.points[id]));return projected.get(id);};
+      for(let i=0;i<this.tin.triangles.length;i+=step){
+        const ids=this.tin.triangles[i],[a,b,c]=ids.map(screen),den=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);
+        if(Math.abs(den)<1e-9)continue;
+        const u=((b.y-c.y)*(x-c.x)+(c.x-b.x)*(y-c.y))/den,v=((c.y-a.y)*(x-c.x)+(a.x-c.x)*(y-c.y))/den,w=1-u-v;
+        if(u< -1e-8||v< -1e-8||w< -1e-8)continue;
+        const depth=u*a.depth+v*b.depth+w*c.depth;if(Math.abs(depth)>10*this.zScale || depth<=bestDepth)continue;
+        const points=ids.map(id=>this.tin.points[id]);bestDepth=depth;hit={kind:'XML面',index:i};
+        for(const axis of ['x','y','z'])hit[axis]=u*points[0][axis]+v*points[1][axis]+w*points[2][axis];
+      }
+    }
+    return hit;
+  }
+  setPivotAt(x,y){
+    const fallback=this.pivot||{x:this.center[0],y:this.center[1],z:this.center[2]};
+    this.pivot=this.pick(x,y)||this.unproject(x,y,this.project(fallback).depth);
+    // Setting the pivot changes no camera value. The view cannot jump on click.
+    this.describeSelection();this.requestDraw();
+  }
+  orbit(yawDelta,pitchDelta){
+    const pivot=this.pivot||{x:this.center[0],y:this.center[1],z:this.center[2]},before=this.rotated(pivot);
+    this.yaw+=yawDelta;this.pitch=Math.max(0,Math.min(Math.PI,this.pitch+pitchDelta));
+    const after=this.rotated(pivot);
+    this.pan[0]+=(before[0]-after[0])*this.zoom;this.pan[1]+=(before[1]-after[1])*this.zoom;this.depthShift+=before[2]-after[2];
+  }
+  describeSelection(){
+    const describe=p=>`${p.kind} ／ X ${p.x.toFixed(3)}　Y ${p.y.toFixed(3)}　Z ${p.z.toFixed(3)} m`;
+    document.getElementById('selectionStatus').textContent=this.selected?`選択：${describe(this.selected)}`:'左クリックで点群の表示点・XML面を選択できます。';
+    document.getElementById('pivotStatus').textContent=this.pivot?`回転中心：${describe(this.pivot)}`:'回転中心：右クリックした位置にピンを置きます。';
+  }
+  drawMarkers(){
+    for(const [id,p] of [['rotationPin',this.pivot],['selectionMarker',this.selected]]){
+      const el=document.getElementById(id);if(!p){el.hidden=true;continue;}
+      const s=this.project(p);el.hidden=s.x<0||s.y<0||s.x>this.canvas.clientWidth||s.y>this.canvas.clientHeight||Math.abs(s.depth)>10*this.zScale;
+      el.style.left=`${s.x}px`;el.style.top=`${s.y}px`;
+    }
+  }
+  update(cloud, tin, reset = false) {
+    this.cloud = cloud; this.tin = tin;
+    const gl = this.gl;
+    for (const layer of this.layers) gl.deleteBuffer(layer.buffer);
+    this.layers = [];
+    const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+    const bound = p => { [p.x, p.y, p.z].forEach((v, i) => { min[i] = Math.min(min[i], v); max[i] = Math.max(max[i], v); }); };
+    cloud.forEach(bound); if (tin) tin.points.forEach(bound);simaPoints.forEach(bound);
+    const center = min.map((v, i) => (v + max[i]) / 2);
+    const size = Math.max(Math.hypot(...min.map((v, i) => max[i] - v)) * 0.6, 0.001);
+    this.center=center.every(Number.isFinite)?center:[0,0,0];this.size=Number.isFinite(size)?size:1;
+    const push = (data, p, color) => data.push((p.x - center[0]) / size, (p.y - center[1]) / size, (p.z - center[2]) / size, ...color);
+    const upload = (data, mode, type) => {
+      if (!data.length) return;
+      const buffer = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buffer); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+      this.layers.push({ buffer, count: data.length / 6, mode, type });
+    };
+    if (tin) {
+      const data = [], step = Math.max(1, Math.ceil(tin.triangles.length / 100000));
+      for (let i = 0; i < tin.triangles.length; i += step) {
+        const t = tin.triangles[i];
+        for (const j of [0, 1, 1, 2, 2, 0]) push(data, tin.points[t[j]], [0.22, 0.72, 0.84]);
+      }
+      upload(data, gl.LINES, 'tin');
+    }
+    const data = []; cloud.forEach(p => push(data, p, pointDisplayColor(p))); upload(data, gl.POINTS, 'cloud');
+    document.getElementById('viewerEmpty').hidden = this.layers.length > 0||simaPoints.length>0;
+    if (reset) this.fit(); else this.requestDraw();
+  }
+  updateCloudColors(){
+    const layer=this.layers.find(l=>l.type==='cloud');if(!layer)return;
+    const data=new Float32Array(this.cloud.length*6);
+    this.cloud.forEach((p,i)=>{const k=i*6;data[k]=(p.x-this.center[0])/this.size;data[k+1]=(p.y-this.center[1])/this.size;data[k+2]=(p.z-this.center[2])/this.size;data.set(pointDisplayColor(p),k+3);});
+    this.gl.bindBuffer(this.gl.ARRAY_BUFFER,layer.buffer);this.gl.bufferData(this.gl.ARRAY_BUFFER,data,this.gl.DYNAMIC_DRAW);this.requestDraw();
+  }
+  requestDraw() {
+    if (this.pending || this.lost) return;
+    this.pending = true; requestAnimationFrame(() => { this.pending = false; try { this.draw(); } catch (e) { reportError(e, '3D描画'); } });
+  }
+  draw() {
+    const gl = this.gl, canvas = this.canvas, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.round(canvas.clientWidth * dpr)), h = Math.max(1, Math.round(canvas.clientHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(this.program);
+    gl.uniform2f(this.locations.angle, this.yaw, this.pitch); gl.uniform2f(this.locations.viewport, w / Math.min(w, h), h / Math.min(w, h));
+    gl.uniform2f(this.locations.pan, ...this.pan); gl.uniform1f(this.locations.zoom, this.zoom);
+    gl.uniform1f(this.locations.depthShift,this.depthShift); gl.uniform1f(this.locations.zScale,this.zScale);
+    gl.uniform1f(this.locations.pointSize, Number(document.getElementById('pointSize').value) * dpr);
+    for (const layer of this.layers) {
+      if (!document.getElementById((layer.type === 'cloud'||layer.type==='grid') ? 'showCloud' : 'showTin').checked) continue;
+      if(typeof gridEnabled==='function' && ((layer.type==='cloud'&&gridEnabled())||(layer.type==='grid'&&!gridEnabled())))continue;
+      gl.bindBuffer(gl.ARRAY_BUFFER, layer.buffer);
+      gl.enableVertexAttribArray(this.position); gl.vertexAttribPointer(this.position, 3, gl.FLOAT, false, 24, 0);
+      gl.enableVertexAttribArray(this.color); gl.vertexAttribPointer(this.color, 3, gl.FLOAT, false, 24, 12);
+      gl.drawArrays(layer.mode, 0, layer.count);
+    }
+    this.drawMarkers();drawSima(this);if(typeof drawMeasurement==='function')drawMeasurement(this);
+  }
+}
+</script><script>/* Shared by the browser worker and file-backed regression tests. No whole-LAS
+   buffer, per-point bucket or output Blob is created. Offsets stay Numbers. */
+function PointoffCore() {
+  const CHUNK_BYTES = 8 * 1024 * 1024;
+  const SAMPLE_LIMIT = 200000;
+  const COLORS = {high:[.94,.33,.31], low:[.26,.65,.96], ok:[.4,.73,.42], outside:[.55,.6,.65]};
+  async function readRange(file, start, end) {
+    if (end-start > CHUNK_BYTES) throw new Error('内部エラー: 読込サイズの上限超過');
+    const buffer = await file.slice(start,end).arrayBuffer();
+    if (buffer.byteLength !== end-start) throw new Error('点群を最後まで読めません。元ファイルが移動・変更されていないか確認してください。');
+    return buffer;
+  }
+  async function readHeader(file) {
+    if (file.size < 227) throw new Error('LASヘッダが不足しています（ファイル破損）。');
+    const first = await readRange(file,0,Math.min(file.size,375));
+    const size = new DataView(first).getUint16(94,true);
+    const bytes = size > first.byteLength && size <= file.size ? await readRange(file,0,size) : first;
+    const header = parseHeader(bytes,file.size);
+    return {header, bytes:bytes.slice(0,header.headerSize)};
+  }
+  function parseHeader(buf, fileSize) {
+    if (buf.byteLength < 227) throw new Error('LASヘッダが不足しています。');
+    const d=new DataView(buf);
+    if(String.fromCharCode(...new Uint8Array(buf,0,4))!=='LASF') throw new Error('LAS形式ではありません。');
+    const major=d.getUint8(24),minor=d.getUint8(25),headerSize=d.getUint16(94,true),format=d.getUint8(104);
+    if(major!==1 || minor>4) throw new Error(`未対応のLASバージョン: ${major}.${minor}`);
+    if(headerSize<(minor>=4?375:minor>=3?235:227) || buf.byteLength<headerSize) throw new Error('LASヘッダの長さが不正です。');
+    if(format&192) throw new Error('LAZ（圧縮点群）は未対応です。非圧縮LASに変換してください。');
+    const lengths={0:20,1:28,2:26,3:34,6:30,7:36,8:38};
+    if(!lengths[format] || (format>=6 && minor<4)) throw new Error(`LAS PointFormat ${format} は未対応です（対応: 0～3、6～8）。`);
+    const h={minor,format,headerSize,offsetToPoints:d.getUint32(96,true),pointRecordLength:d.getUint16(105,true),numPoints:d.getUint32(107,true),
+      scale:{x:d.getFloat64(131,true),y:d.getFloat64(139,true),z:d.getFloat64(147,true)},
+      offset:{x:d.getFloat64(155,true),y:d.getFloat64(163,true),z:d.getFloat64(171,true)}};
+    if(minor>=4){
+      const n=d.getBigUint64(247,true);
+      if(n>BigInt(Number.MAX_SAFE_INTEGER)) throw new Error('点数が対応範囲を超えています。');
+      if(n>0n || format>=6) h.numPoints=Number(n);
+      if(d.getUint32(243,true)>0) throw new Error('EVLR付きLASは未対応です。EVLRなしに変換してください。');
+    }
+    if(!h.numPoints) throw new Error('LASに点がありません。');
+    if(!Number.isSafeInteger(fileSize) || h.offsetToPoints<headerSize || h.pointRecordLength<lengths[format] || h.numPoints>Math.floor((fileSize-h.offsetToPoints)/h.pointRecordLength)) throw new Error('LASの点数・レコード長がファイルサイズと一致しません。');
+    if(!Object.values(h.scale).every(v=>Number.isFinite(v)&&v>0) || !Object.values(h.offset).every(Number.isFinite)) throw new Error('LASの座標スケール・オフセットが不正です。');
+    return h;
+  }
+  // A bounded-memory bounding-volume tree avoids scanning every TIN face for
+  // every point. Overlaps keep the original first-face selection rule.
+  function buildTinIndex(tin) {
+    if(!tin?.triangles.length) throw new Error('分類できるTIN面がありません。');
+    const n=tin.triangles.length, data=new Float64Array(n*13), ids=new Uint32Array(n);
+    for(let i=0;i<n;i++){
+      ids[i]=i;
+      const [a,b,c]=tin.triangles[i].map(id=>tin.points[id]),k=i*13;
+      const denom=(b.y-c.y)*(a.x-c.x)+(c.x-b.x)*(a.y-c.y);
+      if(!Number.isFinite(denom)||Math.abs(denom)<1e-12) throw new Error('XMLに無効なTIN面があります。');
+      data.set([Math.min(a.x,b.x,c.x),Math.max(a.x,b.x,c.x),Math.min(a.y,b.y,c.y),Math.max(a.y,b.y,c.y),
+        c.x,c.y,c.z,(b.y-c.y)/denom,(c.x-b.x)/denom,(c.y-a.y)/denom,(a.x-c.x)/denom,a.z-c.z,b.z-c.z],k);
+    }
+    function build(start,end){
+      const node={start,end,minX:Infinity,maxX:-Infinity,minY:Infinity,maxY:-Infinity,left:null,right:null};
+      for(let i=start;i<end;i++){const k=ids[i]*13;node.minX=Math.min(node.minX,data[k]);node.maxX=Math.max(node.maxX,data[k+1]);node.minY=Math.min(node.minY,data[k+2]);node.maxY=Math.max(node.maxY,data[k+3]);}
+      if(end-start>12){const axis=node.maxX-node.minX>=node.maxY-node.minY?0:2;ids.subarray(start,end).sort((a,b)=>(data[a*13+axis]+data[a*13+axis+1])-(data[b*13+axis]+data[b*13+axis+1]));const middle=start+Math.floor((end-start)/2);node.left=build(start,middle);node.right=build(middle,end);}
+      return node;
+    }
+    const root=build(0,n), stack=[];
+    return function elevation(x,y){
+      stack.length=0;stack.push(root);let best=Infinity,z=NaN; elevation.normalInv=NaN;
+      while(stack.length){
+        const node=stack.pop();
+        if(x<node.minX || x>node.maxX || y<node.minY || y>node.maxY)continue;
+        if(node.left){stack.push(node.right,node.left);continue;}
+        for(let j=node.start;j<node.end;j++){
+          const id=ids[j],k=id*13;if(id>=best || x<data[k] || x>data[k+1] || y<data[k+2] || y>data[k+3])continue;
+          const dx=x-data[k+4],dy=y-data[k+5],w1=data[k+7]*dx+data[k+8]*dy,w2=data[k+9]*dx+data[k+10]*dy;
+          if(w1< -1e-9 || w2< -1e-9 || 1-w1-w2< -1e-9)continue;
+          best=id;z=data[k+6]+w1*data[k+11]+w2*data[k+12]; elevation.normalInv=1/Math.hypot(1,data[k+7]*data[k+11]+data[k+9]*data[k+12],data[k+8]*data[k+11]+data[k+10]*data[k+12]);
+        }
+      }
+      return z;
+    };
+  }
+
+  // Screen rectangle captured at selection time. Includes all depths, not just sampled points.
+  function regionContains(r,x,y,z){
+    const a=(x-r.center[0])/r.size,b=(y-r.center[1])/r.size,c=(z-r.center[2])/r.size*r.zScale;
+    const xx=r.cosYaw*a-r.sinYaw*b,yy=r.sinYaw*a+r.cosYaw*b;
+    const sy=r.cosPitch*yy+r.sinPitch*c,depth=-r.sinPitch*yy+r.cosPitch*c+r.depthShift;
+    return xx>=r.bounds[0]&&xx<=r.bounds[1]&&sy>=r.bounds[2]&&sy<=r.bounds[3]&&Math.abs(depth)<=10*r.zScale;
+  }
+  function quantizeZ(z,scale,offset){
+    const raw=Math.round((z-offset)/scale);
+    if(!Number.isSafeInteger(raw)||raw< -2147483648||raw>2147483647)throw new Error('修正後の高さがLASの保存範囲を超えます。');
+    return raw*scale+offset;
+  }
+  function applyEdits(x,y,z,edits,scale,offset){
+    for(const op of edits)if(regionContains(op.region,x,y,z))z=quantizeZ(z+op.deltaMM/1000,scale,offset);
+    return z;
+  }
+  function stats(){return {count:0,inside:0,min:[Infinity,Infinity,Infinity],max:[-Infinity,-Infinity,-Infinity],returns:Array(15).fill(0),meanDiff:0,minDiff:Infinity,maxDiff:-Infinity};}
+  function accumulate(s,x,y,z,returnNumber,diff){
+    s.count++;
+    if(x<s.min[0])s.min[0]=x;if(x>s.max[0])s.max[0]=x;
+    if(y<s.min[1])s.min[1]=y;if(y>s.max[1])s.max[1]=y;
+    if(z<s.min[2])s.min[2]=z;if(z>s.max[2])s.max[2]=z;
+    if(returnNumber>=1 && returnNumber<=15)s.returns[returnNumber-1]++;
+    if(Number.isFinite(diff)){s.inside++;s.meanDiff+=(diff-s.meanDiff)/s.inside;if(diff<s.minDiff)s.minDiff=diff;if(diff>s.maxDiff)s.maxDiff=diff;}
+  }
+  function patchHeader(original,h,s){
+    const bytes=original.slice(0),d=new DataView(bytes),legacy=h.format<6&&s.count<=0xffffffff;
+    for(const [i,axis] of ['x','y','z'].entries()){d.setFloat64(131+i*8,h.scale[axis],true);d.setFloat64(155+i*8,h.offset[axis],true);}
+    if(h.minor<4 && s.count>0xffffffff)throw new Error('LAS 1.3以前の最大点数を超えます。');
+    d.setUint32(107,legacy?s.count:0,true);
+    for(let i=0;i<5;i++)d.setUint32(111+i*4,legacy?s.returns[i]:0,true);
+    for(let i=0;i<3;i++){d.setFloat64(179+i*16,s.count?s.max[i]:0,true);d.setFloat64(187+i*16,s.count?s.min[i]:0,true);}
+    if(h.minor>=3)d.setBigUint64(227,0n,true);
+    if(h.minor>=4){d.setBigUint64(235,0n,true);d.setUint32(243,0,true);d.setBigUint64(247,BigInt(s.count),true);for(let i=0;i<15;i++)d.setBigUint64(255+i*8,BigInt(s.returns[i]),true);}
+    return bytes;
+  }
+  // Stable per-source-point randomness: preview, repeated exports and all
+  // three output files get exactly the same corrected coordinates.
+  function randomAt(index,seed){
+    let v=((index%4294967296)^Math.imul(Math.floor(index/4294967296),0x9e3779b1)^seed)>>>0;
+    v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca68b);return ((v^(v>>>16))>>>0)/4294967296;
+  }
+  // Keep aggregation bounded independently of input point count and occupied cells.
+  // Every selected display cell retains the minimum of ALL its source records.
+  function createGridStore(name, limit=250000) {
+    let cache=new Map(), db=null, spilled=false, peak=0;
+    const storageError=e=>new Error('グリッドの一時保存に失敗しました。ブラウザーの保存領域・ディスク空き容量を確認してください。'+(e?.message?' '+e.message:''));
+    async function open(){
+      if(db)return;
+      if(typeof indexedDB==='undefined')throw storageError(new Error('IndexedDBを利用できません。Chrome / Edgeで開いてください。'));
+      db=await new Promise((resolve,reject)=>{
+        const r=indexedDB.open(name,1);
+        r.onupgradeneeded=()=>r.result.createObjectStore('cells');
+        r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(storageError(r.error));
+      });
+    }
+    return {
+      add(x,y,z){const key=Math.floor(x)+','+Math.floor(y),old=cache.get(key);if(old===undefined||z<old)cache.set(key,z);peak=Math.max(peak,cache.size);return cache.size>=limit;},
+      async flush(){
+        if(!cache.size)return;await open();spilled=true;
+        // Bound queued IndexedDB requests too, rather than queueing the entire cache.
+        const entries=cache.entries();let done=false;
+        while(!done){
+          const batch=[];for(let i=0;i<4096;i++){const n=entries.next();if(n.done){done=true;break;}batch.push(n.value);}
+          if(!batch.length)break;
+          await new Promise((resolve,reject)=>{
+            const tx=db.transaction('cells','readwrite'),store=tx.objectStore('cells');
+            tx.oncomplete=resolve;tx.onabort=()=>reject(storageError(tx.error));tx.onerror=()=>{};
+            for(const [key,z]of batch){const r=store.get(key);r.onsuccess=()=>{if(r.result===undefined||z<r.result)store.put(z,key);};}
+          });
+        }
+        cache.clear();
+      },
+      async finish(displayLimit,elevation,progress){
+        if(db)await this.flush();
+        const count=db?await new Promise((resolve,reject)=>{const r=db.transaction('cells').objectStore('cells').count();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(storageError(r.error));}):cache.size;
+        const stride=Math.max(1,Math.ceil(count/displayLimit)),grid=[];let visited=0;
+        const append=(key,z)=>{if(visited++%stride)return;const [gx,gy]=key.split(',').map(Number),x=gx+.5,y=gy+.5,designZ=elevation?elevation(x,y):NaN,normalInv=elevation?elevation.normalInv:NaN;grid.push({x,y,z,designZ,normalInv});};
+        if(!db){for(const [key,z]of cache)append(key,z);}
+        else{
+          let last;
+          while(visited<count){
+            const page=await new Promise((resolve,reject)=>{
+              const tx=db.transaction('cells'),store=tx.objectStore('cells'),range=last===undefined?undefined:IDBKeyRange.lowerBound(last,true);
+              const keys=store.getAllKeys(range,4096),values=store.getAll(range,4096);
+              tx.oncomplete=()=>resolve([keys.result,values.result]);tx.onabort=()=>reject(storageError(tx.error));tx.onerror=()=>{};
+            });
+            if(!page[0].length)throw new Error('一時グリッドを最後まで読み出せませんでした。');
+            for(let i=0;i<page[0].length;i++)append(page[0][i],page[1][i]);last=page[0][page[0].length-1];
+            progress?.({done:visited,total:count,phase:'ヒートマップ生成',unit:'区画'});
+          }
+        }
+        return {grid,gridCount:count,gridStorage:spilled?'disk':'memory',gridCachePeak:peak};
+      },
+      dispose(){cache.clear();if(db){db.close();db=null;indexedDB.deleteDatabase(name);}}
+    };
+  }
+
+  async function process(options,io={}){
+    const {file,tin,highTol=75,lowTol=-75,corrections={}}=options;
+    const previewOnly=options.mode==='preview', targets=options.targets||[];
+    if(!previewOnly && (!Number.isFinite(highTol)||!Number.isFinite(lowTol)||highTol<=lowTol))throw new Error('高いNG　低いNG　数字を見直してください\n「マイナス」付け忘れていませんか？');
+    for(const correction of Object.values(corrections))if(correction && (!Number.isFinite(correction.min)||!Number.isFinite(correction.max)||correction.min>correction.max||!Number.isFinite(correction.max-correction.min)))throw new Error('高さ修正の最小値・最大値が不正です。');
+    const {header:sourceHeader,bytes:headerBytes}=await readHeader(file);
+    const swapXY=options.swapXY===true;
+    const h=swapXY?{...sourceHeader,scale:{x:sourceHeader.scale.y,y:sourceHeader.scale.x,z:sourceHeader.scale.z},offset:{x:sourceHeader.offset.y,y:sourceHeader.offset.x,z:sourceHeader.offset.z}}:sourceHeader;
+    io.progress?.({done:0,total:h.numPoints,phase:previewOnly?'3D読込':'TIN検索準備'});
+    const elevation=previewOnly?null:buildTinIndex(tin);
+    const beforeBuckets={high:stats(),low:stats(),ok:stats()},buckets={high:stats(),low:stats(),ok:stats()},allStats=stats(),afterCounts={high:0,ok:0,low:0},cloud=[];
+    const large=h.numPoints>=50000000,displayLimit=large?100000:500000;
+    const stride=Math.max(1,Math.ceil(h.numPoints/(large?50000:SAMPLE_LIMIT))),rec=h.pointRecordLength,perChunk=Math.max(1,Math.floor(CHUNK_BYTES/rec));
+    const rgbOffset={2:20,3:28,7:30,8:30}[h.format];let maxRgb=0;
+    // Copy header, VLRs and padding in bounded pieces. Only header fields are
+    // patched later. Await each disk write before reading/sending more data.
+    if(targets.length){
+      if(!io.write)throw new Error('保存先がありません。');
+      for(let offset=0;offset<h.offsetToPoints;offset+=CHUNK_BYTES){
+        const bytes=await readRange(file,offset,Math.min(h.offsetToPoints,offset+CHUNK_BYTES));
+        for(const target of targets)await io.write(target,offset,bytes.slice(0));
+      }
+    }
+    const gridStore=options.mode==='export'?null:createGridStore(options.gridStoreName||('pointoff-grid-'+Date.now()+'-'+Math.random()),options.gridCacheLimit||250000);
+    try {
+    const positions=Object.fromEntries(targets.map(t=>[t,h.offsetToPoints]));
+    const sx=h.scale.x,sy=h.scale.y,sz=h.scale.z,ox=h.offset.x,oy=h.offset.y,oz=h.offset.z;
+    let lastProgress=0;
+    for(let first=0;first<h.numPoints;first+=perChunk){
+      const count=Math.min(perChunk,h.numPoints-first),start=h.offsetToPoints+first*rec;
+      const buffer=await readRange(file,start,start+count*rec),view=new DataView(buffer),input=new Uint8Array(buffer);
+      const output={},written={};
+      for(const target of targets){output[target]=new Uint8Array(count*rec);written[target]=0;}
+      let runTarget=null,runStart=0;
+      const flushRun=end=>{if(output[runTarget] && end>runStart){const a=runStart*rec,b=end*rec;output[runTarget].set(input.subarray(a,b),written[runTarget]);written[runTarget]+=b-a;}};
+      const begin=0,increment=1;
+      for(let j=begin;j<count;j+=increment){
+        const index=first+j,pos=j*rec;
+        const rawX=view.getInt32(pos+(swapXY?4:0),true),rawY=view.getInt32(pos+(swapXY?0:4),true);
+        const x=rawX*sx+ox,y=rawY*sy+oy;
+        if(swapXY){view.setInt32(pos,rawX,true);view.setInt32(pos+4,rawY,true);}
+        const originalZ=view.getInt32(pos+8,true)*sz+oz;let z=originalZ,group=null,designZ=NaN,normalInv=NaN,baseZ=originalZ;
+        if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(z))throw new Error(`LASの座標が不正です（${index+1}点目）。`);
+        if(!previewOnly){
+          designZ=elevation(x,y);normalInv=elevation.normalInv;const inside=Number.isFinite(designZ),diff=(originalZ-designZ)*1000;
+          group=!inside?'outside':diff>highTol+1e-7?'high':diff<lowTol-1e-7?'low':'ok';
+          const target=group==='outside'?'ok':group,correction=corrections[group];
+          accumulate(beforeBuckets[target],x,y,originalZ,view.getUint8(pos+14)&(h.format>=6?15:7),inside?diff:NaN);
+          if(correction){
+            const newZ=designZ+(correction.min+randomAt(index,correction.seed)*(correction.max-correction.min))/1000;
+            const raw=Math.round((newZ-oz)/sz);
+            if(!Number.isSafeInteger(raw)||raw< -2147483648||raw>2147483647)throw new Error('修正後の高さがLASの保存範囲を超えます。');
+            view.setInt32(pos+8,raw,true);z=raw*sz+oz;
+          }
+          baseZ=z;
+          if(options.edits?.length){z=applyEdits(x,y,z,options.edits,sz,oz);view.setInt32(pos+8,Math.round((z-oz)/sz),true);}
+          if(inside){const d=(z-designZ)*1000;afterCounts[d>highTol+1e-7?'high':d<lowTol-1e-7?'low':'ok']++;}
+          accumulate(buckets[target],x,y,z,view.getUint8(pos+14)&(h.format>=6?15:7),inside?(z-designZ)*1000:NaN);
+          if(targets.includes('all'))accumulate(allStats,x,y,z,view.getUint8(pos+14)&(h.format>=6?15:7),inside?(z-designZ)*1000:NaN);
+          if(targets.length && target!==runTarget){flushRun(j);runTarget=target;runStart=j;}
+        }
+        if(gridStore?.add(x,y,z))await gridStore.flush();
+        if(index%stride===0 && options.mode!=='export'){
+          const rgb=rgbOffset===undefined?null:[view.getUint16(pos+rgbOffset,true),view.getUint16(pos+rgbOffset+2,true),view.getUint16(pos+rgbOffset+4,true)];
+          if(rgb)maxRgb=Math.max(maxRgb,...rgb);
+          cloud.push({index,x,y,z,originalZ,baseZ,designZ,normalInv,group,rgb});
+        }
+      }
+      flushRun(count);
+      if(targets.includes('all')){output.all.set(input);written.all=input.length;}
+      for(const target of targets){if(written[target]){const bytes=output[target].buffer.slice(0,written[target]);await io.write(target,positions[target],bytes);positions[target]+=written[target];}}
+      const now=Date.now();
+      if(now-lastProgress>150 || first+count===h.numPoints){io.progress?.({done:first+count,total:h.numPoints,phase:previewOnly?'3D読込':targets.length?'保存中':'分類中'});lastProgress=now;}
+    }
+    for(const p of cloud){p.originalColor=p.rgb?.some(v=>v>0)?p.rgb.map(v=>v/(maxRgb<=255?255:65535)):[.92,.95,1];p.color=p.group?COLORS[p.group]:p.originalColor;delete p.rgb;}
+    for(const target of targets)await io.write(target,0,patchHeader(headerBytes,h,target==='all'?allStats:buckets[target]));
+    const gridResult=gridStore?await gridStore.finish(displayLimit,elevation,io.progress):{grid:[],gridCount:0};
+    return {header:h,beforeBuckets,buckets,afterCounts,cloud,...gridResult,outside:buckets.ok.count-buckets.ok.inside,sourceSize:file.size,chunkBytes:CHUNK_BYTES,positions};
+    } finally {gridStore?.dispose();}
+  }
+
+  return {createGridStore,process,readHeader,parseHeader,buildTinIndex,patchHeader,randomAt,regionContains,applyEdits,quantizeZ,CHUNK_BYTES,SAMPLE_LIMIT};
+}
+
+function pointoffWorkerMain(){
+  const core=PointoffCore();let pending=null;
+  self.onmessage=async e=>{
+    const message=e.data;
+    if(message.type==='ack'){const callback=pending;pending=null;if(callback)message.error?callback.reject(new Error(message.error)):callback.resolve();return;}
+    if(message.type!=='run')return;
+    try{
+      const result=await core.process(message.options,{
+        progress:progress=>self.postMessage({type:'progress',progress}),
+        write:(target,position,buffer)=>new Promise((resolve,reject)=>{pending={resolve,reject};self.postMessage({type:'write',target,position,buffer},[buffer]);})
+      });
+      self.postMessage({type:'done',result});
+    }catch(e){self.postMessage({type:'error',message:e.message||String(e)});}
+  };
+}
+</script><script>// ===============================================
+// Pointoff ni - script.js（複数TIN + 比率円グラフ）
+//
+// ・LandXML(TIN) を正として LAS の高さ差を分類
+//   - CoordinateSystem の horizontalCoordinateSystemName
+//     に (X,Y) があれば X,Y,Z
+//     それ以外は Y,X,Z として読み込む
+//   - Surfaces 内の複数 Surface / TIN を全部マージ
+// ・非圧縮 LAS 1.0〜1.4 / PointFormat 0〜3、6〜8
+// ・TIN範囲外 → OK+設計外 に分類
+// ・高さ修正ボタンで Z / 最大差 / 最小差 を更新
+// ・比率円グラフ（設計外を除く）
+//   - 高いNG: 赤 (#ef5350)
+//   - OK    : 緑 (#66bb6a)
+//   - 低いNG: 青 (#42a5f5)
+// ===============================================
+
+/* UI関連 */
+const logArea   = document.getElementById("logArea");
+const toastEl   = document.getElementById("toast");
+const progCircle = document.getElementById("progressCircle");
+const progText   = document.getElementById("progressText");
+const progPercent = document.getElementById("progressPercent");
+
+function log(msg) {
+  const ts = new Date().toLocaleTimeString("ja-JP", { hour12: false });
+  logArea.textContent += `[${ts}] ${msg}\n`;
+  logArea.scrollTop = logArea.scrollHeight;
+}
+
+let toastTimer;
+function toast(msg) {
+  clearTimeout(toastTimer);
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3500);
+}
+function reportError(error, context = "処理") {
+  const detail=error?.message || String(error);
+  const conditions=detail.startsWith('高いNG　低いNG');
+  const msg=conditions?detail:`${context}: ${detail}`;
+  document.querySelector('#errorNotice strong').textContent=conditions?'入力内容を確認してください':'エラーが発生しました';
+  document.getElementById("errorMessage").textContent = msg;
+  document.getElementById("errorNotice").hidden = false;
+  toast(msg); log("エラー: " + msg);
+}
+document.getElementById("dismissError").addEventListener("click", () => { document.getElementById("errorNotice").hidden = true; });
+window.addEventListener("error", e => reportError(e.error || new Error(e.message || "必要なファイルを読み込めません。ZIPを展開して開いてください。"), "アプリ"));
+window.addEventListener("unhandledrejection", e => { e.preventDefault(); reportError(e.reason, "処理"); });
+
+/* 円形プログレス */
+const R = 54;
+const C = 2 * Math.PI * R;
+progCircle.style.strokeDasharray = C;
+progCircle.style.strokeDashoffset = C;
+
+function setProgress(p, text) {
+  if (p < 0) p = 0;
+  if (p > 100) p = 100;
+  const offset = C - (p / 100) * C;
+  progCircle.style.strokeDashoffset = offset;
+  progPercent.textContent = `${p.toFixed(0)}%`;
+  if (text) progText.textContent = text;
+  document.getElementById('processingProgress').textContent=`${progText.textContent}  ${p.toFixed(0)}%`;
+  if(busy)document.querySelector('#loadingOverlay p').textContent=`${progText.textContent}  ${p.toFixed(0)}%`;
+  const statusText = progText.textContent;
+  document.querySelector('.execution-panel').dataset.state = /エラー/.test(statusText) ? 'error' : /中止/.test(statusText) ? 'stopped' : p === 100 ? 'complete' : /待機|待ち/.test(statusText) ? 'idle' : 'running';
+}
+
+/* ファイル読込 */
+function readFileText(f) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => reject(r.error);
+    r.readAsText(f);
+  });
+}
+
+/* LandXML / TIN 解析 */
+const NS = "http://www.landxml.org/schema/LandXML-1.2";
+
+function parseLandXmlTin(xmlText) {
+  const doc = new DOMParser().parseFromString(xmlText, "application/xml");
+  if (doc.querySelector("parsererror")) throw new Error("LandXML の解析に失敗しました");
+
+  // 座標並び自動判定
+  let isXY = false;
+  let csList = doc.getElementsByTagNameNS("*", "CoordinateSystem");
+  if (!csList.length) csList = doc.getElementsByTagName("CoordinateSystem");
+
+  if (csList.length) {
+    const hname = csList[0].getAttribute("horizontalCoordinateSystemName") || "";
+    if (/\(X\s*,\s*Y\)/i.test(hname)) {
+      isXY = true;
+      log(`LandXML: horizontalCoordinateSystemName='${hname}' → X,Y,Z とみなして読み込み`);
+    } else {
+      log(`LandXML: horizontalCoordinateSystemName='${hname}' → Y,X,Z とみなして読み込み`);
+    }
+  } else {
+    log("LandXML: CoordinateSystem が見つからないため、Y,X,Z とみなして読み込み");
+  }
+
+  // surfType="TIN" の Definition を全て取得
+  let defs = doc.getElementsByTagNameNS("*", "Definition");
+  if (!defs.length) defs = doc.getElementsByTagName("Definition");
+
+  const tinDefs = [];
+  for (const d of defs) {
+    const st = d.getAttribute("surfType");
+    if (!st || st.toUpperCase() === "TIN") {
+      tinDefs.push(d);
+    }
+  }
+  if (!tinDefs.length) throw new Error('surfType="TIN" の Definition が見つかりません');
+
+  log(`LandXML: TIN Definition 数 = ${tinDefs.length}`);
+
+  const points = [];
+  const triangles = [];
+
+  let nextGlobalId = 1; // グローバルな頂点ID
+
+  for (const def of tinDefs) {
+    const pnts =
+      def.getElementsByTagNameNS("*", "Pnts")[0] ||
+      def.getElementsByTagName("Pnts")[0];
+    const faces =
+      def.getElementsByTagNameNS("*", "Faces")[0] ||
+      def.getElementsByTagName("Faces")[0];
+
+    if (!pnts || !faces) {
+      throw new Error("TIN Definition 内に Pnts / Faces がありません。");
+    }
+
+    // この Definition 内の「ローカルID → グローバルID」
+    const localToGlobal = new Map();
+
+    const Pnodes =
+      pnts.getElementsByTagNameNS("*", "P").length
+        ? pnts.getElementsByTagNameNS("*", "P")
+        : pnts.getElementsByTagName("P");
+
+    for (const p of Pnodes) {
+      const idStr = p.getAttribute("id");
+      if (!idStr) throw new Error("XMLの点にIDがありません。");
+      const localId = idStr;
+      if (localToGlobal.has(localId)) throw new Error(`XMLの点IDが重複しています: ${localId}`);
+
+      const parts = p.textContent.trim().split(/\s+/);
+      if (parts.length !== 3 || !parts.every(v => Number.isFinite(Number(v)))) throw new Error(`XMLの座標が不正です: 点 ${localId}`);
+
+      let xVal, yVal, zVal;
+      if (isXY) {
+        // X,Y,Z 並び
+        xVal = +parts[0];
+        yVal = +parts[1];
+        zVal = +parts[2];
+      } else {
+        // Y,X,Z 並び
+        yVal = +parts[0];
+        xVal = +parts[1];
+        zVal = +parts[2];
+      }
+
+      const gId = nextGlobalId++;
+      localToGlobal.set(localId, gId);
+      points[gId] = { x: xVal, y: yVal, z: zVal };
+    }
+
+    const Fnodes =
+      faces.getElementsByTagNameNS("*", "F").length
+        ? faces.getElementsByTagNameNS("*", "F")
+        : faces.getElementsByTagName("F");
+
+    for (const f of Fnodes) {
+      const ids = f.textContent.trim().split(/\s+/);
+      if (f.getAttribute("i") === "1") continue;
+      if (ids.length !== 3) throw new Error("XMLの面に3頂点を指定してください。");
+
+      const la = ids[0];
+      const lb = ids[1];
+      const lc = ids[2];
+
+      const ga = localToGlobal.get(la);
+      const gb = localToGlobal.get(lb);
+      const gc = localToGlobal.get(lc);
+      if (!ga || !gb || !gc) throw new Error("XMLの面が存在しない点IDを参照しています。");
+      const a = points[ga], b = points[gb], c = points[gc];
+      if (Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)) < 1e-12) throw new Error("XMLに面積がゼロのTIN面があります。");
+
+      triangles.push([ga, gb, gc]);
+    }
+  }
+
+  if (!triangles.length) throw new Error("XMLに表示・分類できるTIN面がありません。");
+  log(`LandXML: 結合後の頂点数 = ${points.length - 1}, 三角形数 = ${triangles.length}`);
+  return { points, triangles };
+}
+
+const ratioCanvas = document.getElementById("ratioChart");
+const ratioCtx    = ratioCanvas ? ratioCanvas.getContext("2d") : null;
+
+function drawRatioChart(high,ok,low,canvasId="ratioChart"){
+ const canvas=document.getElementById(canvasId),ctx=canvas?.getContext('2d');if(!ctx)return;
+ const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,total=high+ok+low,r=Math.min(w,h)*.36,thickness=r*.24;
+ ctx.clearRect(0,0,w,h);ctx.lineWidth=thickness;ctx.strokeStyle='#142332';ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.stroke();
+ let angle=-Math.PI/2;
+ for(const [value,color] of [[high,'#FF526D'],[ok,'#39E6A2'],[low,'#30C7FF']]){
+   if(!value||!total)continue;const arc=value/total*Math.PI*2,gap=Math.min(.025,arc*.12);
+   ctx.beginPath();ctx.strokeStyle=color;ctx.shadowColor=color;ctx.shadowBlur=18;ctx.arc(cx,cy,r,angle+gap/2,angle+arc-gap/2);ctx.stroke();angle+=arc;
+ }
+ ctx.shadowBlur=0;ctx.lineWidth=2;ctx.strokeStyle='#284F65';ctx.beginPath();ctx.arc(cx,cy,r+thickness*.75,0,Math.PI*2);ctx.stroke();
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#91AFC6';ctx.font='28px Meiryo';ctx.fillText('設計内の点数',cx,cy-48);
+ ctx.fillStyle='#243444';ctx.font='bold 48px Meiryo';ctx.fillText(total.toLocaleString(),cx,cy+6,r*1.45);
+ ctx.fillStyle='#91AFC6';ctx.font='26px Meiryo';ctx.fillText(total?'POINTS':'未分類',cx,cy+58);
+}
+</script><script>/* UI and disk writes. File objects stay file-backed; only worker-sized chunks
+   cross the main thread. Closing the writable stream commits a saved file. */
+let heatSpec={high:150,low:-150},editTimeline=[],editCursor=-1,simaPoints=[];
+async function prepareHeatOnly(){
+  if(busy)return;
+  document.getElementById('cloudColorMode').value='heatmap';updateHeatLegend();
+  if(session){viewer?.updateCloudColors();return;}
+  const file=document.getElementById('lasInput').files[0],xmlFile=document.getElementById('landxmlInput').files[0];
+  const hi=document.getElementById('highTolerance').value,lo=document.getElementById('lowTolerance').value,highTol=Number(hi),lowTol=Number(lo);
+  if(!file||!xmlFile){reportError(new Error('LandXML と LAS を両方選択してください。'),'ヒートマップ');return;}
+  if(!hi.trim()||!lo.trim()||!Number.isFinite(highTol)||!Number.isFinite(lowTol)||highTol<=lowTol){reportError(new Error('高いNG　低いNG　数字を見直してください\n「マイナス」付け忘れていませんか？'),'ヒートマップ');return;}
+  begin('heat');setProgress(0,'面への距離を計算中…');
+  try{
+    await paintLoading();if(cancelRequested)throw abortError();
+    if(loadedTinFile!==xmlFile){const xml=await readFileText(xmlFile);if(cancelRequested)throw abortError();previewTin=parseLandXmlTin(xml);loadedTinFile=xmlFile;}
+    const options={file,tin:previewTin,highTol,lowTol,swapXY,corrections:{},edits:[],mode:'analyze'},result=await perform(options);
+    session={...options,result};showBeforeStats(result);const b=result.beforeBuckets;drawRatioChart(b.high.inside,b.ok.inside,b.low.inside,'beforeChart');showResult(result);
+    editTimeline=[{corrections:{},edits:[]}];editCursor=0;setProgress(100,'ヒートマップ作成完了（高さ変更なし）');
+  }catch(e){failed(e,'ヒートマップ');}finally{setBusy(false);}
+}
+function readCorrectionRanges(high,low){
+  const hi=document.getElementById('highAdjustMin').value,lo=document.getElementById('lowAdjustMax').value;
+  if(!hi.trim()||!lo.trim()||!Number.isFinite(Number(hi))||!Number.isFinite(Number(lo)))throw new Error('高いNG・低いNGの補正値を数値で入力してください。');
+  const seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+  return {high:{min:Math.min(high,Number(hi)),max:Math.max(high,Number(hi)),seed:seed()},low:{min:Math.min(low,Number(lo)),max:Math.max(low,Number(lo)),seed:seed()}};
+}
+function captureEdit(){
+  if(!session)return;
+  editTimeline=editTimeline.slice(0,editCursor+1);
+  editTimeline.push({corrections:structuredClone(session.corrections||{}),edits:structuredClone(session.edits||[])});editCursor=editTimeline.length-1;
+}
+async function travelEdit(delta){
+  const cursor=editCursor+delta;if(busy||!session||cursor<0||cursor>=editTimeline.length)return;
+  const next=editTimeline[cursor];begin('history');setProgress(0,delta<0?'編集を戻しています…':'編集を進めています…');
+  try{
+    await paintLoading();if(cancelRequested)throw abortError();
+    const {file,tin,highTol,lowTol,swapXY}=session;
+    const result=await perform({file,tin,highTol,lowTol,swapXY,...next,mode:'analyze'});
+    session={...session,corrections:structuredClone(next.corrections),edits:structuredClone(next.edits),result};editCursor=cursor;
+    showResult(result);heatDirty=true;setProgress(100,delta<0?'戻しました':'進めました');
+    document.getElementById('heatStatus').textContent=`編集履歴 ${editCursor} / ${editTimeline.length-1}（0は分類・補正前）`;
+  }catch(e){failed(e,'編集履歴');}finally{setBusy(false);}
+}
+function csvFields(line){
+  const fields=[];let value='',quoted=false;
+  for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(quoted&&line[i+1]==='"'){value+='"';i++;}else quoted=!quoted;}else if(c===','&&!quoted){fields.push(value.trim());value='';}else value+=c;}
+  if(quoted)throw new Error('SIMAの引用符が閉じられていません。');fields.push(value.trim());return fields;
+}
+async function parseSimaText(text){
+  const points=[],lines=text.replace(/^\uFEFF/,'').split(/\r\n|\r|\n/);let missing=0;
+  for(let i=0;i<lines.length;i++){
+    if(i%4000===0){if(cancelRequested)throw abortError();await new Promise(r=>setTimeout(r,0));}
+    const line=lines[i].trim();if(!/^A01\s*,/i.test(line))continue;
+    const c=csvFields(line),x=Number(c[3]),y=Number(c[4]),noZ=c[5]===undefined||c[5]==='',z=noZ?0:Number(c[5]);
+    if(c.length<5||!c[3]||!c[4]||![x,y,z].every(Number.isFinite))throw new Error(`SIMA ${i+1}行目：X・Y・Z座標が不正です。`);
+    if(noZ)missing++;points.push({id:c[1],name:c[2]||c[1],sourceX:x,sourceY:y,x,y,z});
+  }
+  if(!points.length)throw new Error('SIMAの座標レコード（A01）が見つかりません。');
+  return {points,missing};
+}
+function drawSima(view){
+  const canvas=document.getElementById('simaOverlay'),w=view.canvas.clientWidth,h=view.canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  const width=Math.max(1,Math.round(w*dpr)),height=Math.max(1,Math.round(h*dpr));if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+  const ctx=canvas.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const dots=document.getElementById('showSima').checked,names=document.getElementById('showSimaNames').checked;if(!dots&&!names)return;
+  const radius=Number(document.getElementById('simaPointSize').value),size=Number(document.getElementById('simaFontSize').value);
+  ctx.font=`bold ${size}px Meiryo, メイリオ, sans-serif`;ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=3;
+  for(const p of simaPoints){const q=view.project(p);if(q.x< -100||q.y< -30||q.x>w||q.y>h||Math.abs(q.depth)>10*view.zScale)continue;
+    if(dots){ctx.beginPath();ctx.arc(q.x,q.y,radius,0,Math.PI*2);ctx.fillStyle=document.getElementById('simaPointColor').value;ctx.fill();}
+    if(names){ctx.strokeStyle='#ffffff';ctx.strokeText(p.name,q.x+radius+4,q.y);ctx.fillStyle=document.getElementById('simaNameColor').value;ctx.fillText(p.name,q.x+radius+4,q.y);}
+  }
+}
+function installWorkflow(){
+  document.getElementById('heatPrepare').onclick=prepareHeatOnly;
+  document.getElementById('heatUndo').onclick=()=>travelEdit(-1);document.getElementById('heatRedo').onclick=()=>travelEdit(1);document.getElementById('heatClear').onclick=()=>travelEdit(-editCursor);
+  for(const id of ['specHigh','specLow'])document.getElementById(id).addEventListener('input',()=>{
+    const high=Number(document.getElementById('specHigh').value),low=Number(document.getElementById('specLow').value);
+    const valid=Number.isFinite(high)&&Number.isFinite(low)&&high>0&&low<0;
+    document.getElementById('specStatus').textContent=valid?'':'上限は正、下限は負の数を入力してください（直前の規格値で表示中）。';
+    if(valid){heatSpec={high,low};updateHeatLegend();viewer?.updateCloudColors();}
+  });
+  for(const id of ['showSima','showSimaNames','simaPointSize','simaFontSize','simaPointColor','simaNameColor'])document.getElementById(id).addEventListener('input',()=>viewer?.requestDraw());
+  document.getElementById('simaSwap').addEventListener('input',()=>{const swap=document.getElementById('simaSwap').checked;for(const p of simaPoints){p.x=swap?p.sourceY:p.sourceX;p.y=swap?p.sourceX:p.sourceY;}refreshViewer(true);});
+  document.getElementById('simaInput').addEventListener('change',async e=>{
+    if(busy)return;const file=e.target.files[0];if(!file){simaPoints=[];refreshViewer();return;}
+    begin('sima');document.querySelector('#loadingOverlay strong').textContent='SIMA座標を取り込んでいます';setProgress(0,'SIMA読込中…');
+    try{
+      await paintLoading();if(cancelRequested)throw abortError();const bytes=await file.arrayBuffer();let text;
+      try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{text=new TextDecoder('shift_jis').decode(bytes);}
+      const result=await parseSimaText(text);if(cancelRequested)throw abortError();
+      const swap=document.getElementById('simaSwap').checked;for(const p of result.points){p.x=swap?p.sourceY:p.sourceX;p.y=swap?p.sourceX:p.sourceY;}
+      simaPoints=result.points;document.getElementById('simaStatus').textContent=`${simaPoints.length.toLocaleString()}点${result.missing?` ／ 標高未記入 ${result.missing}点は0m`:''}`;
+      refreshViewer(true);await paintLoading();setProgress(100,'SIMA読込完了');log(`SIMA ${file.name}：${simaPoints.length.toLocaleString()}点`);
+    }catch(e){failed(e,'SIMA読込（前の座標を保持）');}finally{setBusy(false);}
+  });
+  updateHeatLegend();updateHeatControls();
+}
+
+let heatSelection=null,heatHistory=[],heatSelecting=false,heatDirty=false;
+const heatCore=PointoffCore();
+function heatPercent(mm){return mm===0?0:mm/(mm>0?heatSpec.high:-heatSpec.low)*100;}
+function heatColor(mm){
+  if(!Number.isFinite(mm))return [.38,.42,.46];
+  const p=heatPercent(Math.abs(mm)<1e-6?0:mm);
+  if(p>100)return [0,0,0];if(p< -100)return [0,0,.2];
+  if(p>80)return [1,0,0];
+  if(p>50)return [1,.4,0];
+  if(p>20)return [1,1,0];
+  if(p>=0)return [.4,1,0];
+  if(p>=-20)return [0,1,.4];
+  if(p>=-50)return [0,1,1];
+  if(p>=-80)return [0,.6,1];
+  return [0,0,1];
+}
+function pointDisplayColor(p){
+  const mode=document.getElementById('cloudColorMode').value;
+  return mode==='heatmap'?heatColor((p.z-p.designZ)*p.normalInv*1000):mode==='original'?(p.originalColor||p.color):p.color;
+}
+function updateHeatLegend(){
+ document.getElementById('heatLegend').hidden=document.getElementById('cloudColorMode').value!=='heatmap';
+ const pct=[null,100,80,50,20,-20,-50,-80,-100,null];
+ document.querySelectorAll('.heat-band').forEach((row,i)=>{const n=pct[i];row.querySelector('b')?.remove();const v=document.createElement('b');v.textContent=n===null?'':`${Number((n*(n>0?heatSpec.high:-heatSpec.low)/100).toFixed(3))} mm`;row.insertBefore(v,row.lastElementChild);});
+ document.getElementById('heatReference').textContent=`規格値 +${heatSpec.high} / ${heatSpec.low} mm`;
+}
+function clearHeatState(){
+  heatSelection=null;heatHistory=[];heatSelecting=false;heatDirty=false;
+  document.getElementById('heatSelectionBox').hidden=true;
+  document.getElementById('heatStatus').textContent='範囲選択を押し、左ドラッグで対象を囲んでください。奥行き方向の全点が対象です。';
+}
+function updateHeatControls(){
+  const ready=!!session,edited=!!session?.edits?.length;
+  for(const id of ['heatSelect','heatStep'])document.getElementById(id).disabled=busy||!ready;
+  for(const id of ['heatUp','heatDown'])document.getElementById(id).disabled=busy||!ready||!heatSelection;
+  document.getElementById('heatUndo').disabled=busy||editCursor<=0;document.getElementById('heatRedo').disabled=busy||editCursor>=editTimeline.length-1;document.getElementById('heatClear').disabled=busy||editCursor<=0;
+  document.getElementById('heatPrepare').disabled=busy;
+  document.getElementById('heatSelect').setAttribute('aria-pressed',String(heatSelecting));
+  // Prevent reclassification or range replacement from silently discarding local edits.
+  for(const id of ['startButton','adjustBothBtn','adjustHighBtn','adjustLowBtn','highTolerance','lowTolerance','highAdjustMax','lowAdjustMin'])document.getElementById(id).disabled=busy||edited;
+}
+function heatRegion(view,x0,y0,x1,y1){
+  const w=view.canvas.clientWidth,h=view.canvas.clientHeight,u=Math.min(w,h)/2;
+  const x=p=>((p-w/2)/u-view.pan[0])/view.zoom,y=p=>((h/2-p)/u-view.pan[1])/view.zoom;
+  return {center:[...view.center],size:view.size,zScale:view.zScale,cosYaw:Math.cos(view.yaw),sinYaw:Math.sin(view.yaw),cosPitch:Math.cos(view.pitch),sinPitch:Math.sin(view.pitch),depthShift:view.depthShift,bounds:[Math.min(x(x0),x(x1)),Math.max(x(x0),x(x1)),Math.min(y(y0),y(y1)),Math.max(y(y0),y(y1))]};
+}
+function selectHeatRegion(region){
+  if(!session)return;
+  const points=previewCloud.filter(p=>heatCore.regionContains(region,p.x,p.y,p.z));
+  heatSelection={region,indices:new Set(points.map(p=>p.index)),bases:new Map(points.map(p=>[p.index,p.z])),opIndex:null};
+  heatSelecting=false;updateHeatControls();
+  document.getElementById('heatStatus').textContent=`選択した表示点 ${points.length.toLocaleString()}点 ／ 保存時は矩形内の全点に適用（設計外も含む）。`;
+}
+function repaintHeat(){viewer?.updateCloudColors();updateHeatLegend();updateHeatControls();}
+function moveHeat(direction){
+  if(busy||!session||!heatSelection)return;
+  const step=Number(document.getElementById('heatStep').value),h=session.result.header;
+  if(!Number.isFinite(step)||step<=0){reportError(new Error('刻みには0より大きい数値を入力してください。'),'範囲の上下');return;}
+  if(step<h.scale.z*1000-1e-9){reportError(new Error(`このLASの高さ刻みは ${(h.scale.z*1000).toFixed(3)} mmです。それ以上の刻みを指定してください。`),'範囲の上下');return;}
+  const previous=session.edits||[],next=previous.slice(),delta=direction*step;
+  const selection=heatSelection,opIndex=selection.opIndex;
+  if(opIndex===null)next.push({region:selection.region,deltaMM:delta});else next[opIndex]={...next[opIndex],deltaMM:next[opIndex].deltaMM+delta};
+  // Validate sampled coordinates first, commit the edit and preview together.
+  const changes=[];
+  const total=next[opIndex===null?next.length-1:opIndex].deltaMM;
+  try{for(const p of previewCloud)if(selection.indices.has(p.index))changes.push([p,heatCore.quantizeZ(selection.bases.get(p.index)+total/1000,h.scale.z,h.offset.z)]);}catch(e){reportError(e,'範囲の上下');return;}
+  heatHistory.push(previous);session.edits=next;selection.opIndex=opIndex===null?next.length-1:opIndex;
+  for(const [p,z] of changes)p.z=z;
+  heatDirty=true;captureEdit();repaintHeat();
+  const mm=next[selection.opIndex].deltaMM;
+  document.getElementById('heatStatus').textContent=`選択表示点 ${selection.indices.size.toLocaleString()}点 ／ この範囲 ${mm>=0?'+':''}${Number(mm.toFixed(6))} mm（Z方向）。色は即時更新・保存は元LASの全点に適用。`;
+}
+async function restoreHeat(all=false){
+  if(busy||!session||!heatHistory.length)return;
+  const edits=all?[]:heatHistory.at(-1),h=session.result.header,long=previewCloud.length>50000&&edits.length>3;
+  if(long)begin('heatUndo');
+  try{
+    const next=new Float64Array(previewCloud.length);
+    for(let i=0;i<previewCloud.length;i++){
+      if(long&&i%8192===0){setProgress(i/previewCloud.length*100,'範囲編集を戻しています');await new Promise(r=>setTimeout(r,0));if(cancelRequested)throw abortError();}
+      const p=previewCloud[i];next[i]=heatCore.applyEdits(p.x,p.y,p.baseZ,edits,h.scale.z,h.offset.z);
+    }
+    session.edits=edits;if(all)heatHistory=[];else heatHistory.pop();
+    previewCloud.forEach((p,i)=>p.z=next[i]);
+    heatSelection=null;heatDirty=true;document.getElementById('heatSelectionBox').hidden=true;
+    repaintHeat();document.getElementById('heatStatus').textContent=all?'範囲編集をすべて戻しました。':'1回分の上下操作を戻しました。範囲を選び直してください。';
+  }catch(e){failed(e,'編集を戻す');}finally{if(long)setBusy(false);}
+}
+function installHeatEditor(){
+  const labels=['上限(仮規)範囲外','100 % 以内：','80 % 以内：','50 % 以内：','20 % 以内：','−20 % 以内：','−50 % 以内：','−80 % 以内：','−100 % 以内：','下限(仮規)範囲外'];
+  const colors=['#000000','#ff0000','#ff6600','#ffff00','#66ff00','#00ff66','#00ffff','#0099ff','#0000ff','#000033'];
+  const scale=document.querySelector('.heat-scale');
+  labels.forEach((label,i)=>{const row=document.createElement('div');row.className='heat-band';const text=document.createElement('span');text.textContent=label;const swatch=document.createElement('i');swatch.style.background=colors[i];row.append(text,swatch);scale.append(row);});
+  document.getElementById('heatPrepare').onclick=()=>{document.getElementById('cloudColorMode').value='heatmap';updateHeatLegend();document.getElementById('startButton').click();};
+  document.getElementById('heatSelect').onclick=()=>{if(busy||!session)return;heatSelecting=!heatSelecting;updateHeatControls();};
+  document.getElementById('heatUp').onclick=()=>moveHeat(1);document.getElementById('heatDown').onclick=()=>moveHeat(-1);
+  document.getElementById('heatUndo').onclick=()=>restoreHeat();document.getElementById('heatClear').onclick=()=>restoreHeat(true);
+  const canvas=document.getElementById('viewer3d'),box=document.getElementById('heatSelectionBox');let drag=null;
+  const local=e=>{const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(r.width,e.clientX-r.left)),Math.max(0,Math.min(r.height,e.clientY-r.top))];};
+  const paint=(a,b)=>{box.hidden=false;box.style.left=Math.min(a[0],b[0])+'px';box.style.top=Math.min(a[1],b[1])+'px';box.style.width=Math.abs(a[0]-b[0])+'px';box.style.height=Math.abs(a[1]-b[1])+'px';};
+  canvas.addEventListener('pointerdown',e=>{
+    if(busy)return;
+    if(!heatSelecting||e.button!==0){box.hidden=true;return;}
+    e.preventDefault();e.stopImmediatePropagation();const p=local(e);drag={id:e.pointerId,start:p};canvas.setPointerCapture(e.pointerId);paint(p,p);
+  },true);
+  canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;e.preventDefault();e.stopImmediatePropagation();paint(drag.start,local(e));},true);
+  canvas.addEventListener('pointerup',e=>{if(!drag||drag.id!==e.pointerId)return;e.preventDefault();e.stopImmediatePropagation();const end=local(e),start=drag.start;drag=null;if(Math.hypot(end[0]-start[0],end[1]-start[1])<4){box.hidden=true;return;}selectHeatRegion(heatRegion(viewer,...start,...end));},true);
+  for(const name of ['pointercancel','lostpointercapture'])canvas.addEventListener(name,()=>{if(drag)box.hidden=true;drag=null;});
+  canvas.addEventListener('wheel',()=>{box.hidden=true;});
+  updateHeatControls();updateHeatLegend();
+}
+
+let viewer=null,previewCloud=[],previewTin=null,sourceGrid=[],sourceGridCount=0,cloudTotal=0,busy=false;
+let session=null,loadedTinFile=null,activeJob=null,cancelRequested=false;
+let swapXY=false;
+function updateSwapButton(){const b=document.getElementById('swapXYButton');b.setAttribute('aria-pressed',String(swapXY));b.textContent=swapXY?'LAS X・Y入替：ON':'LAS X・Y入替：OFF';b.disabled=busy||!document.getElementById('lasInput').files[0];}
+document.getElementById('swapXYButton').addEventListener('click',()=>{
+  if(busy||!document.getElementById('lasInput').files[0])return;
+  swapXY=!swapXY;resetResults();for(const p of previewCloud)[p.x,p.y]=[p.y,p.x];sourceGrid=sourceGrid.map(p=>({...p,x:p.y,y:p.x}));
+  updateSwapButton();refreshViewer(true);setProgress(0,'座標を変更・分類待ち');
+  log(`LASのX・Y入替を${swapXY?'ON':'OFF'}にしました。分類・保存にも反映します。`);
+});
+const outputNames={all:'7-2 計測点群データ_出来形.las',high:'高いNG.las',ok:'7-2 計測点群データ_出来形.las',low:'低いNG.las'};
+const workerURL=URL.createObjectURL(new Blob([
+  PointoffCore.toString(),'\n',pointoffWorkerMain.toString(),'\npointoffWorkerMain();'
+],{type:'application/javascript'}));
+try{viewer=new PointoffViewer(document.getElementById('viewer3d'));}catch(e){reportError(e,'3D表示');}
+function abortError(){return new DOMException('処理を中止しました。','AbortError');}
+function refreshViewer(reset=false){
+  viewer?.update(previewCloud,previewTin,reset);updateHeatLegend();
+  document.getElementById('viewerStatus').textContent=`点群: ${cloudTotal.toLocaleString()}点（表示 ${previewCloud.length.toLocaleString()}点） ／ XML: ${(previewTin?.triangles.length||0).toLocaleString()}面。表示は最大20万点・10万面、分類・保存は全点を分割処理します。`;
+}
+function resetResults(){
+  clearHeatState();editTimeline=[];editCursor=-1;session=null;
+  for(const p of previewCloud){p.color=p.originalColor;p.z=p.originalZ;p.group=null;p.designZ=NaN;p.normalInv=NaN;}
+  for(const id of ['highCount','lowCount','okCount'])document.getElementById(id).textContent='0';
+  for(const id of ['highMeanDiff','okMeanDiff','lowMeanDiff','highMaxDiff','highMinDiff','okMaxDiff','okMinDiff','lowMaxDiff','lowMinDiff'])document.getElementById(id).textContent='—';
+  document.getElementById('saveStatus').textContent='分類後に保存できます。';
+  for(const id of ['highBeforeCount','okBeforeCount','lowBeforeCount','afterCount'])document.getElementById(id).textContent='0';
+  for(const id of ['afterMean','afterMax','afterMin'])document.getElementById(id).textContent='—';
+  drawRatioChart(0,0,0);drawRatioChart(0,0,0,"beforeChart");updateHeatControls();
+}
+function setBusy(value){
+  busy=value;
+  if(!value){document.getElementById("loadingOverlay").hidden=true;document.getElementById("processingOverlay").hidden=true;}
+  for(const id of ['startButton','landxmlInput','lasInput','simaInput','highTolerance','lowTolerance','highAdjustMin','highAdjustMax','lowAdjustMin','lowAdjustMax','adjustHighBtn','adjustLowBtn','downloadHigh','downloadLow','downloadOk','downloadAll','adjustBothBtn'])document.getElementById(id).disabled=value;
+  document.getElementById('cancelButton').hidden=!value;
+  document.getElementById('cancelButton').disabled=false;
+  updateSwapButton();updateHeatControls();
+}
+function runWorker(options,onWrite){
+  const gridStoreName='pointoff-grid-'+crypto.randomUUID();options={...options,gridStoreName};
+  const worker=new Worker(workerURL);let settled=false,rejectPromise;
+  const stop=()=>{worker.terminate();if(typeof indexedDB!=='undefined')indexedDB.deleteDatabase(gridStoreName);};
+  const began=Date.now();
+  const promise=new Promise((resolve,reject)=>{
+    rejectPromise=reject;
+    const finish=(error,result)=>{if(settled)return;settled=true;stop();error?reject(error):resolve(result);};
+    worker.onerror=e=>{e.preventDefault();finish(new Error(e.message||'分割処理を開始できません。ZIPをすべて展開し、Chrome / Edgeで開いてください。'));};
+    worker.onmessageerror=()=>finish(new Error('処理データの受け渡しに失敗しました。'));
+    worker.onmessage=async e=>{
+      if(settled)return;
+      const m=e.data;
+      if(m.type==='done')finish(null,m.result);
+      else if(m.type==='error')finish(new Error(m.message));
+      else if(m.type==='progress'){
+        const p=m.progress,percent=p.total?p.done/p.total*100:0,seconds=Math.round((Date.now()-began)/1000);
+        setProgress(Math.min(99.9,percent),`${p.phase} ${p.done.toLocaleString()} / ${p.total.toLocaleString()} ${p.unit||'点'}`);
+        const remaining=p.done?Math.round(seconds*(p.total-p.done)/p.done):0;
+        document.getElementById('operationDetail').textContent=`経過 ${Math.floor(seconds/60)}分${seconds%60}秒${p.done&&remaining>0?` ／ 残り目安 ${Math.floor(remaining/60)}分${remaining%60}秒`:''}`;
+      }else if(m.type==='write'){
+        try{if(!onWrite)throw new Error('保存先がありません。');await onWrite(m.target,m.position,m.buffer);if(!settled)worker.postMessage({type:'ack'});}
+        catch(error){finish(error);}
+      }
+    };
+    try{worker.postMessage({type:'run',options});}catch(e){finish(e);}
+  });
+  return {promise,cancel(){if(settled)return;settled=true;stop();rejectPromise(abortError());}};
+}
+async function perform(options,onWrite){
+  if(cancelRequested)throw abortError();
+  const task=runWorker(options,onWrite);activeJob=task;
+  try{return await task.promise;}finally{if(activeJob===task)activeJob=null;}
+}
+document.getElementById('processingCancel').addEventListener('click',()=>document.getElementById('cancelButton').click());
+document.getElementById('loadingCancel').addEventListener('click',()=>document.getElementById('cancelButton').click());
+document.getElementById('cancelButton').addEventListener('click',()=>{
+  cancelRequested=true;activeJob?.cancel();document.getElementById('cancelButton').disabled=true;
+});
+function begin(kind){
+  cancelRequested=false;document.getElementById('loadingCancel').disabled=false;setBusy(true);document.getElementById('operationDetail').textContent='';
+  document.getElementById('loadingOverlay').hidden=false;
+  document.querySelector('#loadingOverlay strong').textContent=kind==='classify'?'設計面との距離を計算しています':kind==='correct'?'高さを修正しています':'処理しています';
+  document.getElementById('processingOverlay').hidden=true;
+  document.getElementById('processingTitle').textContent=kind==='classify'?'点群を分類しています':'高いNG・低いNGを修正しています';
+  document.getElementById('processingProgress').textContent='処理準備中…';
+}
+function failed(e,context){
+  if(e.name==='AbortError'){setProgress(0,'中止しました');log(`${context}を中止しました。`);toast('処理を中止しました');}
+  else{setProgress(0,'エラー');reportError(e,context);}
+}
+function showBeforeStats(result){
+ const b=result.beforeBuckets||result.buckets;
+ for(const k of ['high','ok','low'])document.getElementById(k+'BeforeCount').textContent=b[k].inside.toLocaleString();
+  for(const key of ['high','ok','low'])for(const [field,suffix] of [['meanDiff','MeanDiff'],['maxDiff','MaxDiff'],['minDiff','MinDiff']]){
+    const value=b[key].inside?b[key][field]:NaN;document.getElementById(key+suffix).textContent=Number.isFinite(value)?(Math.abs(value)<0.05?0:value).toFixed(1):'—';
+  }
+}
+function showResult(result){
+  const b=result.beforeBuckets||result.buckets;
+  for(const key of ['high','low','ok'])document.getElementById(`${key}Count`).textContent=b[key].count.toLocaleString();
+  const groups=Object.values(b),count=groups.reduce((n,s)=>n+s.inside,0);
+  const mean=count?groups.reduce((n,s)=>n+s.meanDiff*(s.inside/count),0):NaN;
+  const max=Math.max(...groups.map(s=>s.maxDiff)),min=Math.min(...groups.map(s=>s.minDiff));
+  document.getElementById('afterCount').textContent=count.toLocaleString();
+  for(const [id,v] of [['afterMean',mean],['afterMax',max],['afterMin',min]])document.getElementById(id).textContent=Number.isFinite(v)?(Math.abs(v)<.05?0:v).toFixed(1):'—';
+  const a=result.afterCounts;drawRatioChart(a.high,a.ok,a.low);
+  previewCloud=result.cloud;cloudTotal=result.header.numPoints;clearHeatState();if(session&&!session.edits)session.edits=[];refreshViewer();updateHeatControls();
+  document.getElementById('saveStatus').textContent='分類完了。保存が終わるまで元LASを移動・変更しないでください。';
+}
+function paintLoading(){return new Promise(resolve=>{if(document.hidden)setTimeout(resolve,0);else requestAnimationFrame(()=>requestAnimationFrame(resolve));});}
+for(const [id,kind] of [['landxmlInput','tin'],['lasInput','cloud']]){
+  document.getElementById(id).addEventListener('change',async e=>{
+    if(busy)return;
+    const file=e.target.files[0];
+    const clearInput=()=>{resetResults();if(kind==='tin'){previewTin=null;loadedTinFile=null;}else{previewCloud=[];sourceGrid=[];sourceGridCount=0;cloudTotal=0;swapXY=false;document.getElementById('cloudColorMode').value='original';document.getElementById('pointSize').value='1';updateSwapButton();}};
+    if(!file){clearInput();refreshViewer();return;}
+    begin();const loadingStarted=performance.now();
+    document.querySelector('#loadingOverlay strong').textContent=kind==='tin'?'設計データを取り込んでいます':'点群を取り込んでいます';
+    setProgress(0,'読込準備中…');
+    try{
+      await paintLoading();clearInput();refreshViewer();if(cancelRequested)throw abortError();
+      if(kind==='tin'){
+        const xml=await readFileText(file);if(cancelRequested)throw abortError();
+        setProgress(25,'設計データを解析中…');await paintLoading();if(cancelRequested)throw abortError();
+        previewTin=parseLandXmlTin(xml);loadedTinFile=file;
+      }else{
+        const result=await perform({file,mode:'preview',swapXY});sourceGrid=result.grid;sourceGridCount=result.gridCount;previewCloud=result.cloud;cloudTotal=result.header.numPoints;
+      }
+      setProgress(95,'3D表示を準備中…');await paintLoading();
+      if(cancelRequested){clearInput();refreshViewer();throw abortError();}
+      refreshViewer(true);
+      document.getElementById('loadingCancel').disabled=true;document.getElementById('cancelButton').disabled=true;
+      await paintLoading();setProgress(100,'3D読込完了');log(`${file.name}: 読込完了（${(file.size/1024**3).toFixed(2)} GiB）`);
+    }catch(e){failed(e,'ファイル読込');}finally{
+      const remaining=350-(performance.now()-loadingStarted);
+      if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));
+      setBusy(false);
+    }
+  });
+}
+document.getElementById('startButton').addEventListener('click',async()=>{
+  if(busy)return;
+  const file=document.getElementById('lasInput').files[0],xmlFile=document.getElementById('landxmlInput').files[0];
+  const highTol=Number(document.getElementById('highTolerance').value),lowTol=Number(document.getElementById('lowTolerance').value);
+  if(!file||!xmlFile){reportError(new Error('LandXML と LAS を両方選択してください。'),'分類開始');return;}
+  if(!document.getElementById('highTolerance').value.trim()||!document.getElementById('lowTolerance').value.trim()||!Number.isFinite(highTol)||!Number.isFinite(lowTol)||highTol<=lowTol){reportError(new Error('高いNG　低いNG　数字を見直してください\n「マイナス」付け忘れていませんか？'),'分類開始');return;}
+  let corrections;try{corrections=readCorrectionRanges(highTol,lowTol);}catch(e){reportError(e,'分類開始');return;}
+  const continuing=!!session&&session.file===file&&session.tin===previewTin&&session.highTol===highTol&&session.lowTol===lowTol;
+  begin('classify');if(!continuing)resetResults();setProgress(0,'分類・高さ修正中…');
+  try{
+    await paintLoading();if(cancelRequested)throw abortError();
+    if(loadedTinFile!==xmlFile){const xml=await readFileText(xmlFile);if(cancelRequested)throw abortError();previewTin=parseLandXmlTin(xml);loadedTinFile=xmlFile;}
+    const options={file,tin:previewTin,highTol,lowTol,corrections,edits:[],mode:'analyze',swapXY};
+    const result=await perform(options);session={...options,result};
+    document.getElementById('cloudColorMode').value='heatmap';showBeforeStats(result);const b=result.beforeBuckets;drawRatioChart(b.high.inside,b.ok.inside,b.low.inside,'beforeChart');showResult(result);
+    if(!continuing){editTimeline=[{corrections:{},edits:[]}];editCursor=0;}captureEdit();heatDirty=true;
+    setProgress(100,'分類・高さ修正完了');log(`全 ${result.header.numPoints.toLocaleString()} 点を分類し、対象を指定範囲の乱数標高に修正しました。`);
+    if(result.outside===result.header.numPoints)reportError(new Error('全点が設計範囲外です。点群とXMLの座標系・XYの並びを確認してください。'),'重なり確認');
+  }catch(e){if(!continuing){resetResults();refreshViewer();}failed(e,'分類・高さ修正');}finally{setBusy(false);}
+});
+for(const mode of ['high','low']){
+  document.getElementById(mode==='high'?'adjustHighBtn':'adjustLowBtn').addEventListener('click',async()=>{
+    if(busy)return;
+    if(!session){reportError(new Error('分類完了後に実行してください。'),'高さ修正');return;}
+    if(!session.result.buckets[mode].count){reportError(new Error('修正対象の点がありません。'),'高さ修正');return;}
+    const first=document.getElementById(`${mode}AdjustMin`).value,second=document.getElementById(`${mode}AdjustMax`).value;
+    const a=Number(first),b=Number(second);
+    if(!first.trim()||!second.trim()||!Number.isFinite(a)||!Number.isFinite(b)||!Number.isFinite(Math.abs(a-b))){reportError(new Error('高さ修正の範囲に有効な数値を2つ入力してください。順番はどちらでも実行できます。'),'高さ修正');return;}
+    const min=Math.min(a,b),max=Math.max(a,b);
+    begin('correct');
+    try{
+      const seed=crypto.getRandomValues(new Uint32Array(1))[0],corrections={...session.corrections,[mode]:{min,max,seed}};
+      const {file,tin,highTol,lowTol,swapXY}=session;
+      const result=await perform({file,tin,highTol,lowTol,corrections,mode:'analyze',swapXY});
+      session={...session,corrections,result};showResult(result);captureEdit();heatDirty=true;setProgress(100,'高さ修正完了');
+      toast('高さ修正を反映しました。LASの保存ボタンで書き出してください。');log('高さ修正完了: '+mode);
+    }catch(e){failed(e,'高さ修正（前の結果を保持）');}finally{setBusy(false);}
+  });
+}
+document.getElementById('adjustBothBtn').addEventListener('click',async()=>{
+  if(busy)return;if(!session){reportError(new Error('分類完了後に実行してください。'),'高さ修正');return;}
+  const corrections={...session.corrections};
+  for(const mode of ['high','low']){
+    const a=document.getElementById(mode+'AdjustMin').value,b=document.getElementById(mode+'AdjustMax').value;
+    if(!a.trim()||!b.trim()||!Number.isFinite(Number(a))||!Number.isFinite(Number(b))||!Number.isFinite(Number(a)-Number(b))){reportError(new Error('補正範囲に有効な数値を入力してください。'),'高さ修正');return;}
+    corrections[mode]={min:Math.min(Number(a),Number(b)),max:Math.max(Number(a),Number(b)),seed:crypto.getRandomValues(new Uint32Array(1))[0]};
+  }
+  begin('correct');try{const {file,tin,highTol,lowTol,swapXY}=session;const result=await perform({file,tin,highTol,lowTol,swapXY,corrections,mode:'analyze'});session={...session,corrections,result};showResult(result);captureEdit();heatDirty=true;setProgress(100,'高さ修正完了');}catch(e){failed(e,'高さ修正');}finally{setBusy(false);}
+});
+async function exportFiles(targets){
+  if(busy)return;
+  if(!session){reportError(new Error('保存できるLASがありません。分類を実行してください。'),'保存');return;}
+  if(targets.length>1?typeof window.showDirectoryPicker!=='function':typeof window.showSaveFilePicker!=='function'){
+    reportError(new Error('このブラウザは大容量ファイルの直接保存に対応していません。PC版Chrome / Edgeで開いてください。'),'保存');return;
+  }
+  const names={...outputNames,all:caseOutputName(activeCase)};
+  begin();const streams={},closed=[];
+  try{
+    // Picker must be called in this user gesture before any background awaits.
+    const handles={};
+    if(targets.length>1){
+      const dir=await window.showDirectoryPicker();
+      for(const target of targets)handles[target]=await dir.getFileHandle(names[target],{create:true});
+    }else{
+      const target=targets[0];handles[target]=await window.showSaveFilePicker({suggestedName:names[target],types:[{description:'LAS File',accept:{'application/octet-stream':['.las']}}]});
+    }
+    if(cancelRequested)throw abortError();
+    for(const target of targets){streams[target]=await handles[target].createWritable();if(cancelRequested)throw abortError();}
+    const {file,tin,highTol,lowTol,corrections,swapXY}=session;
+    const result=await perform({file,tin,highTol,lowTol,corrections,edits:session.edits||[],mode:'export',targets,swapXY},async(target,position,buffer)=>{
+      await streams[target].write({type:'write',position,data:buffer});
+    });
+    // Disallow cancellation only during the final commit to avoid reporting a
+    // canceled save after one of the three files has already been committed.
+    document.getElementById('cancelButton').disabled=true;document.getElementById('loadingCancel').disabled=true;setProgress(99,'保存を確定中…');
+    for(const target of targets){await streams[target].truncate(result.positions[target]);await streams[target].close();closed.push(target);}
+    heatDirty=false;setProgress(100,'保存完了');toast(`${closed.length}ファイルを保存しました`);log('保存完了: '+closed.map(t=>names[t]).join(' / '));
+    document.getElementById('saveStatus').textContent=`保存完了: ${closed.map(t=>names[t]).join(' / ')}`;
+  }catch(e){
+    await Promise.allSettled(Object.entries(streams).filter(([key])=>!closed.includes(key)).map(([,stream])=>stream.abort()));
+    failed(e,closed.length?`保存（保存済み: ${closed.map(t=>names[t]).join(' / ')}）`:'保存');
+  }finally{setBusy(false);}
+}
+document.getElementById('downloadAll').addEventListener('click',()=>exportFiles(['all']));
+for(const [id,target] of [['downloadHigh','high'],['downloadLow','low'],['downloadOk','ok']])document.getElementById(id).addEventListener('click',()=>exportFiles([target]));
+window.addEventListener('beforeunload',e=>{if(busy||heatDirty){e.preventDefault();e.returnValue='';}});
+</script><script>
+for(const input of document.querySelectorAll('input[type=number]')){
+ const wrap=document.createElement('div');wrap.className='number-control';input.before(wrap);wrap.append(input);
+ const steps=document.createElement('span');steps.className='number-steps';
+ for(const [text,dir] of [['▲',1],['▼',-1]]){const b=document.createElement('button');b.type='button';b.textContent=text;b.setAttribute('aria-label',(input.getAttribute('aria-label')||input.id)+(dir>0?'を増やす':'を減らす'));b.onclick=()=>{if(input.disabled)return;dir>0?input.stepUp():input.stepDown();input.dispatchEvent(new Event('input',{bubbles:true}));};steps.append(b);}wrap.append(steps);
+}
+</script><script>
+for(const [a,b] of [['highTolerance','highAdjustMax'],['lowTolerance','lowAdjustMin']]){
+ const x=document.getElementById(a),y=document.getElementById(b);
+ const sync=(from,to)=>{to.value=from.value;if(session){resetResults();refreshViewer();setProgress(0,'判定値を変更・再分類してください');}};
+ x.addEventListener('input',()=>sync(x,y));y.addEventListener('input',()=>sync(y,x));y.value=x.value;
+}
+</script><script>installHeatEditor();installWorkflow();</script><script>// Each case owns its result and deterministic edit history; the source LAS stays shared.
+let activeCase=0;
+let caseStates=Array.from({length:6},()=>({session:null,timeline:[],cursor:-1,dirty:false,config:null}));
+const caseFields=['high','highAdjust','low','lowAdjust'];
+const caseDefaults=[[75,59,-71,-58],[65,49,-65,-48],[55,29,-51,-28],[45,19,-41,-18],[34,9,-31,-8]];
+const caseEl=id=>document.getElementById(id);
+function caseConfig(i){if(i===5)return ["74","49","-71","-48"];return caseFields.map(k=>caseEl(`case${i}-${k}`).value);}
+function stashCase(){Object.assign(caseStates[activeCase],{session,timeline:editTimeline,cursor:editCursor,dirty:heatDirty});}
+function caseStale(i){if(i===5)return false;return JSON.stringify(caseStates[i].config)!==JSON.stringify(caseConfig(i));}
+function caseOutputName(i){return outputNames.all.replace(/\.las$/i,'')+`_ケース${i===5?0:i+1}.las`;}
+function saveFolderName(date=new Date()){
+ const pad=n=>String(n).padStart(2,'0');
+ return `${date.getFullYear()}${pad(date.getMonth()+1)}${pad(date.getDate())}_${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
+}
+async function saveAllCases(){
+ if(busy)return;stashCase();
+ if(caseStates.slice(0,5).some((c,i)=>!c.session||caseStale(i))){reportError(new Error('ケース1〜5の分類を実行してから一括保存してください。'),'一括保存');return;}
+ if(typeof window.showDirectoryPicker!=='function'){reportError(new Error('一括保存はPC版Chrome / Edgeで利用できます。'),'一括保存');return;}
+ begin('save');let stream=null,directory=null,pendingName=null,folderName='';const completed=[];
+ try{
+  const parent=await window.showDirectoryPicker({mode:'readwrite'});
+  if(cancelRequested)throw abortError();
+  const folderBase=saveFolderName();folderName=folderBase;
+  for(let suffix=2;;suffix++){
+   if(cancelRequested)throw abortError();
+   try{await parent.getDirectoryHandle(folderName);folderName=`${folderBase} (${suffix})`;}
+   catch(e){if(e.name==='NotFoundError')break;throw e;}
+  }
+  directory=await parent.getDirectoryHandle(folderName,{create:true});
+  for(let i=0;i<5;i++){
+   if(cancelRequested)throw abortError();
+   document.querySelector('#loadingOverlay strong').textContent=`一括保存：ケース${i+1} / 5`;
+   // Preserve existing files by choosing a free numbered name.
+   const base=caseOutputName(i);let name=base;
+   for(let suffix=2;;suffix++){
+    try{await directory.getFileHandle(name);name=base.replace(/\.las$/i,` (${suffix}).las`);}
+    catch(e){if(e.name==='NotFoundError')break;throw e;}
+   }
+   if(cancelRequested)throw abortError();
+   const handle=await directory.getFileHandle(name,{create:true});pendingName=name;stream=await handle.createWritable();
+   if(cancelRequested)throw abortError();
+   const s=caseStates[i].session;
+   const result=await perform({...s,mode:'export',targets:['all'],result:undefined},async(_,position,buffer)=>{await stream.write({type:'write',position,data:buffer});});
+   if(cancelRequested)throw abortError();
+   caseEl('cancelButton').disabled=true;caseEl('loadingCancel').disabled=true;
+   await stream.truncate(result.positions.all);await stream.close();stream=null;pendingName=null;completed.push(name);
+   caseStates[i].dirty=false;if(activeCase===i)heatDirty=false;
+   caseEl('cancelButton').disabled=false;caseEl('loadingCancel').disabled=false;
+  }
+  setProgress(100,'ケース1〜5の一括保存完了');toast(`${folderName} に5ケースを保存しました`);
+ }catch(e){if(stream)await stream.abort().catch(()=>{});if(pendingName)await directory.removeEntry(pendingName).catch(()=>{});failed(e,'一括保存');}
+ finally{
+  const message=completed.length?`保存先：${folderName} ／ ${completed.length}ファイル保存済み：${completed.join(' / ')}`:'一括保存：保存完了ファイルなし';
+  caseEl('saveStatus').textContent=message;log(message);
+  if(completed.length&&completed.length<5)toast(`${completed.length} / 5 ケース保存済み。残りは保存されていません。`);
+  setBusy(false);
+ }
+}
+function syncCaseInputs(){const c=caseConfig(activeCase);['highTolerance','highAdjustMin','lowTolerance','lowAdjustMax'].forEach((id,k)=>caseEl(id).value=c[k]);caseEl('highAdjustMax').value=c[0];caseEl('lowAdjustMin').value=c[2];}
+function updateCaseControls(){
+ for(let i=0;i<5;i++){
+  for(const k of caseFields)caseEl(`case${i}-${k}`).disabled=busy;
+  caseEl(`saveCase${i}`).disabled=busy||!caseStates[i].session||caseStale(i);
+  caseEl(`viewCase${i}`).disabled=busy||!caseStates[i].session;
+  caseEl(`viewCase${i}`).setAttribute('aria-pressed',String(i===activeCase));
+  caseEl(`caseStatus${i}`).textContent=caseStates[i].session?(caseStale(i)?'数値変更・再計算待ち':'計算済み'):'未計算';
+ }
+ caseEl('runCases').disabled=busy;caseEl('correctCases').disabled=busy||caseStates.some(c=>!c.session);
+ if(caseEl('saveAllCases'))caseEl('saveAllCases').disabled=busy||caseStates.slice(0,5).some((c,i)=>!c.session||caseStale(i));
+}
+function activateCase(i,stash=true){
+ if(stash)stashCase();activeCase=i;const c=caseStates[i];session=c.session;editTimeline=c.timeline;editCursor=c.cursor;syncCaseInputs();
+ if(session){showBeforeStats(session.result);const b=session.result.beforeBuckets||session.result.buckets;drawRatioChart(b.high.inside,b.ok.inside,b.low.inside,'beforeChart');showResult(session.result);}
+ heatDirty=c.dirty;caseEl('activeCaseTitle').textContent=(i===5?"ケース0（補正なし） ／ 集計基準 +74・−71 mm":"ケース"+(i+1)+" ／ 分類前の集計");updateHeatControls();updateCaseControls();
+}
+async function runAllCases(correct=true){
+ if(busy)return;
+ const file=caseEl('lasInput').files[0],xmlFile=caseEl('landxmlInput').files[0];
+ let configs;
+ try{
+  if(!file||!xmlFile)throw new Error('LandXML と LAS を両方選択してください。');
+  configs=caseStates.slice(0,5).map((_,i)=>{const raw=caseConfig(i),v=raw.map(Number);
+   if(raw.some(x=>!x.trim())||v.some(x=>!Number.isFinite(x))||v[0]<=v[2])throw new Error(`ケース${i+1}：高いNG　低いNG　数字を見直してください\n「マイナス」付け忘れていませんか？`);
+   if(!Number.isFinite(v[0]-v[1])||!Number.isFinite(v[2]-v[3]))throw new Error(`ケース${i+1}：補正範囲を見直してください。`);
+   return {raw,v};});
+ }catch(e){reportError(e,'5ケースの分類・修正');return;}
+ stashCase();begin(correct?'classify':'heat');
+ try{
+  await paintLoading();if(cancelRequested)throw abortError();
+  if(loadedTinFile!==xmlFile){const xml=await readFileText(xmlFile);if(cancelRequested)throw abortError();previewTin=parseLandXmlTin(xml);loadedTinFile=xmlFile;}
+  const pending=[];
+  for(let i=0;i<5;i++){
+   document.querySelector('#loadingOverlay strong').textContent=`ケース${i+1} / 5 ${correct?'分類・修正中':'ヒートマップ作成中'}`;
+   const {raw,v}=configs[i],seed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
+   const corrections=correct?{high:{min:Math.min(v[0],v[1]),max:Math.max(v[0],v[1]),seed:seed()},low:{min:Math.min(v[2],v[3]),max:Math.max(v[2],v[3]),seed:seed()}}:{};
+   const options={file,tin:previewTin,highTol:v[0],lowTol:v[2],corrections,edits:[],mode:'analyze',swapXY};
+   const result=await perform(options);if(cancelRequested)throw abortError();
+   const old=caseStates[i],continuing=old.session&&!caseStale(i),timeline=continuing?old.timeline.slice(0,old.cursor+1):[{corrections:{},edits:[]}];
+   if(correct||continuing)timeline.push({corrections:structuredClone(corrections),edits:[]});
+   pending.push({session:{...options,result},timeline,cursor:timeline.length-1,dirty:correct,config:raw});
+  }
+  // Commit all three together. Cancellation or failure leaves all previous cases intact.
+  document.querySelector('#loadingOverlay strong').textContent='ケース0（補正なし）を計算中';pending.push(await computeZeroCase());if(cancelRequested)throw abortError();
+  caseStates=pending;caseEl('cloudColorMode').value='heatmap';activateCase(activeCase,false);
+  setProgress(100,correct?'5ケースの分類・修正完了':'5ケースのヒートマップ作成完了');log('ケース1〜ケース5を元点群から独立して計算しました。');
+ }catch(e){failed(e,'5ケースの処理（前の結果を保持）');}finally{setBusy(false);}
+}
+function installCases(){
+ const table=document.createElement('div');table.className='case-inputs';
+ table.innerHTML='<table><thead><tr><th>条件（mm）</th>'+caseDefaults.map((_,i)=>`<th>ケース${i+1}</th>`).join('')+'</tr></thead><tbody>'+['高いNG ＞','高いNG補正値','低いNG ＜','低いNG補正値'].map((label,k)=>`<tr><th>${label}</th>`+caseDefaults.map((v,i)=>`<td><input type="number" step="any" id="case${i}-${caseFields[k]}" aria-label="ケース${i+1} ${label}" value="${v[k]}"></td>`).join('')+'</tr>').join('')+'<tr><th>点群保存</th>'+caseDefaults.map((_,i)=>`<td><button type="button" id="saveCase${i}">ケース${i+1} 保存</button><small id="caseStatus${i}">未計算</small></td>`).join('')+'</tr></tbody></table>';
+ const legacy=document.querySelector('.phase.before .condition-panel');legacy.hidden=true;legacy.before(table);
+ const common=document.createElement('div');common.className='common-case-actions';common.innerHTML='<button id="runCases" type="button">分類開始（全ケース）</button><button id="correctCases" type="button">修正（全ケース）</button>';
+ document.querySelector('.execution-panel').prepend(common);
+ const title=document.createElement('div');title.id='activeCaseTitle';title.textContent='ケース1 ／ 分類前の集計';document.querySelector('.phase-chart').prepend(title);
+ const switches=document.createElement('div');switches.className='case-switches';switches.innerHTML='<span>表示ケース</span>'+caseDefaults.map((_,i)=>`<button type="button" id="viewCase${i}" aria-pressed="${i===0}">ケース${i+1}</button>`).join('');document.querySelector('.viewer-toolbar').before(switches);
+ caseEl('runCases').onclick=()=>runAllCases();caseEl('correctCases').onclick=()=>runAllCases();
+ const bulk=document.createElement('button');bulk.id='saveAllCases';bulk.type='button';bulk.textContent='点群一括保存';bulk.title='ケース1〜5を選択したフォルダーへ保存';bulk.onclick=saveAllCases;document.querySelector('.common-case-actions').append(bulk);
+ for(let i=0;i<5;i++){
+  caseEl(`viewCase${i}`).onclick=()=>{if(!busy){activateCase(i);caseEl('cloudColorMode').value='heatmap';updateHeatLegend();viewer?.updateCloudColors();}};
+  caseEl(`saveCase${i}`).onclick=()=>{if(!busy&&!caseStale(i)){activateCase(i);exportFiles(['all']);}};
+  for(const k of caseFields)caseEl(`case${i}-${k}`).oninput=()=>{if(i===activeCase)syncCaseInputs();updateCaseControls();};
+ }
+ const originalControls=updateHeatControls;updateHeatControls=function(){originalControls();updateCaseControls();};
+ const originalReset=resetResults;resetResults=function(){caseStates=Array.from({length:6},()=>({session:null,timeline:[],cursor:-1,dirty:false,config:null}));originalReset();updateCaseControls();};
+ caseEl('heatPrepare').onclick=()=>{if(!session)runAllCases(false);else{caseEl('cloudColorMode').value='heatmap';updateHeatLegend();viewer?.updateCloudColors();}};
+ window.addEventListener('beforeunload',e=>{stashCase();if(caseStates.some(c=>c.dirty)){e.preventDefault();e.returnValue='';}});
+ syncCaseInputs();updateCaseControls();
+}
+installCases();
+</script><script>let measureEnabled=false,measurePoints=[];
+function measureValues(a,b){
+ const dx=b.x-a.x,dy=b.y-a.y,dz=b.z-a.z,horizontal=Math.hypot(dx,dy),distance=Math.hypot(horizontal,dz);
+ const angle=distance?Math.atan2(dz,horizontal)*180/Math.PI:NaN;
+ const percent=horizontal?dz/horizontal*100:dz?Math.sign(dz)*Infinity:NaN;
+ const ratio=dz?horizontal/Math.abs(dz):horizontal?Infinity:NaN;
+ return {dx,dy,dz,horizontal,distance,angle,percent,ratio};
+}
+function slopeWari(ratio){
+ if(Number.isNaN(ratio))return '—';if(!Number.isFinite(ratio))return '水平（1:∞）';
+ const n=Math.round(ratio*100);return `${Math.floor(n/100)}割${Math.floor(n%100/10)}分${n%10}厘（1:${ratio.toFixed(3)}）`;
+}
+function clearMeasurement(){measurePoints=[];renderMeasurement();viewer?.requestDraw();}
+function recordMeasurement(p){
+ if(!measureEnabled||busy||!p)return;
+ if(measurePoints.length===2)measurePoints=[];
+ measurePoints.push({...p});renderMeasurement();
+}
+function renderMeasurement(){
+ const target=document.getElementById('measureResults');if(!target)return;
+ const fmt=(n,u='')=>Number.isNaN(n)?'—':Number.isFinite(n)?`${n.toFixed(3)}${u}`:`${n<0?'−':''}∞${u}`;
+ const coords=measurePoints.map((p,i)=>`${i?'B':'A'} [${p.kind||'点'}] X ${p.x.toFixed(3)}　Y ${p.y.toFixed(3)}　Z ${p.z.toFixed(3)} m`);
+ if(measurePoints.length===2){const v=measureValues(...measurePoints);target.textContent=`距離 ${fmt(v.distance,' m')}　水平距離 ${fmt(v.horizontal,' m')}　高低差 B−A ${fmt(v.dz,' m')}\n勾配 ${fmt(v.angle,'°')}　${fmt(v.percent,'%')}　${slopeWari(v.ratio)}\n${coords.join('\n')}`;}
+ else target.textContent=coords.join('\n')+(coords.length?'\nB点をクリックしてください。':'「2点計測」をONにし、A点・B点の順にクリックしてください。');
+}
+function drawMeasurement(view){
+ const svg=document.getElementById('measureOverlay');if(!svg)return;svg.replaceChildren();
+ if(!measurePoints.length)return;
+ const ns='http://www.w3.org/2000/svg',make=(tag,attrs)=>{const e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e;};
+ const points=measurePoints.map(p=>view.project(p));
+ if(points.length===2)make('line',{x1:points[0].x,y1:points[0].y,x2:points[1].x,y2:points[1].y,stroke:'#ffdf54','stroke-width':2,'stroke-dasharray':'6 3'});
+ points.forEach((p,i)=>{if(Math.abs(p.depth)>10*view.zScale)return;make('circle',{cx:p.x,cy:p.y,r:6,fill:i?'#ff788d':'#4de8ff',stroke:'white','stroke-width':1});make('text',{x:p.x+10,y:p.y-10,fill:'white',stroke:'#000','stroke-width':3,'paint-order':'stroke',style:'font: bold 16px Meiryo'}).textContent=i?'B':'A';});
+}
+function installMeasurement(){
+ const top=document.createElement('div');top.className='history-top';
+ for(const id of ['heatUndo','heatRedo'])top.append(document.getElementById(id));
+ const toggle=document.createElement('button');toggle.id='measureToggle';toggle.type='button';toggle.textContent='2点計測';toggle.setAttribute('aria-pressed','false');top.append(toggle);
+ const clear=document.createElement('button');clear.type='button';clear.id='measureClear';clear.textContent='計測クリア';top.append(clear);
+ document.querySelector('.case-switches').after(top);
+ const result=document.createElement('div');result.id='measureResults';result.setAttribute('role','status');result.setAttribute('aria-live','polite');document.querySelector('.sima-tools').after(result);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.id='measureOverlay';document.querySelector('.viewer-stage').append(svg);
+ toggle.onclick=()=>{measureEnabled=!measureEnabled;toggle.setAttribute('aria-pressed',String(measureEnabled));if(measureEnabled)clearMeasurement();};clear.onclick=clearMeasurement;
+ const originalRefresh=refreshViewer;refreshViewer=function(...args){clearMeasurement();return originalRefresh(...args);};
+ // Pick displayed LAS points, TIN intersections, or visible SIMA reference coordinates.
+ const originalPick=PointoffViewer.prototype.pick;
+ PointoffViewer.prototype.pick=function(x,y){
+  if(measureEnabled&&document.getElementById('showSima').checked){let best=null,distance=9;for(const p of simaPoints){const q=this.project(p),d=Math.hypot(q.x-x,q.y-y);if(d<distance&&Math.abs(q.depth)<=10*this.zScale){best=p;distance=d;}}if(best)return {...best,kind:'SIMA '+best.name};}
+  return originalPick.call(this,x,y);
+ };
+ renderMeasurement();
+}
+installMeasurement();
+</script><script>async function computeZeroCase(){
+ const options={file:caseEl('lasInput').files[0],tin:previewTin,highTol:74,lowTol:-71,corrections:{},edits:[],mode:'analyze',swapXY};
+ const result=await perform(options);
+ return {session:{...options,result},timeline:[{corrections:{},edits:[]}],cursor:0,dirty:false,config:null};
+}
+async function displayZeroCase(){
+ if(busy)return;
+ if(caseStates[5].session){activateCase(5);caseEl('cloudColorMode').value='heatmap';updateHeatLegend();viewer?.updateCloudColors();return;}
+ const file=caseEl('lasInput').files[0],xmlFile=caseEl('landxmlInput').files[0];
+ if(!file||!xmlFile){reportError(new Error('LandXML と LAS を両方選択してください。'),'ケース0');return;}
+ stashCase();begin('heat');document.querySelector('#loadingOverlay strong').textContent='ケース0（補正なし）を計算中';
+ try{await paintLoading();if(cancelRequested)throw abortError();
+  if(loadedTinFile!==xmlFile){const xml=await readFileText(xmlFile);if(cancelRequested)throw abortError();previewTin=parseLandXmlTin(xml);loadedTinFile=xmlFile;}
+  const next=await computeZeroCase();if(cancelRequested)throw abortError();caseStates[5]=next;caseEl('cloudColorMode').value='heatmap';activateCase(5,false);setProgress(100,'ケース0：補正なしのヒートマップ');
+ }catch(e){failed(e,'ケース0');}finally{setBusy(false);}
+}
+const specificationPresets=[
+ ['道路','路床盛土/路体盛土','天端',150,'平均値±50'],
+ ['道路','路床盛土/路体盛土','法面',190,'平均値±80'],
+ ['道路','掘削工','平場',150,'平均値±50'],
+ ['道路','掘削工','法面',160,'平均値±70'],
+ ['道路','掘削工','法面軟岩Ⅰ',330,'平均値±70'],
+ ['河川','盛土工','天端',150,'下限のみ ／ 平均値±50'],
+ ['河川','盛土工','法面（4割より大きい）',170,'4割より大きい・下限のみ対象 ／ 平均値±50'],
+ ['河川','盛土工','法面（4割より小さい）',170,'4割より小さい・下限のみ対象 ／ 平均値±60'],
+ ['河川','掘削工','平場',150,'平均値±50'],
+ ['河川','掘削工','法面',160,'平均値±70'],
+ ['河川','掘削工水中部','平場',300,'平均値±50'],
+ ['河川','掘削工水中部','法面',300,'平均値±70']
+];
+function installZeroAndPresets(){
+ const zero=document.createElement('button');zero.id='viewZeroCase';zero.type='button';zero.textContent='ケース0（補正なし）';zero.setAttribute('aria-pressed','false');zero.onclick=displayZeroCase;
+ caseEl('viewCase0').before(zero);
+ const controls=updateCaseControls;updateCaseControls=function(){controls();zero.disabled=busy||!caseEl('lasInput').files.length||!caseEl('landxmlInput').files.length;zero.setAttribute('aria-pressed',String(activeCase===5));};
+ const label=document.createElement('label');label.className='preset-label';label.textContent='規格選択';
+ const select=document.createElement('select');select.id='specPreset';select.setAttribute('aria-label','規格値の選択');select.add(new Option('手入力（カスタム）','custom'));
+ specificationPresets.forEach((p,i)=>select.add(new Option(p.slice(0,3).join(' ／ '),String(i))));label.append(select);
+ const comment=document.createElement('div');comment.id='specComment';comment.setAttribute('role','status');comment.textContent='規格を選ぶと上下限とコメントを反映します。';
+ const panel=document.querySelector('.spec-tools');panel.prepend(label);panel.append(comment);
+ select.onchange=()=>{if(select.value==='custom'){comment.textContent='上下限を任意に入力できます。';return;}
+  const p=specificationPresets[Number(select.value)];caseEl('specHigh').value=p[3];caseEl('specLow').value=-p[3];
+  heatSpec={high:p[3],low:-p[3]};caseEl('specStatus').textContent='';updateHeatLegend();viewer?.updateCloudColors();comment.textContent='コメント：'+p[4]+' mm';
+ };
+ for(const id of ['specHigh','specLow'])caseEl(id).addEventListener('input',()=>{select.value='custom';comment.textContent='手入力の規格値';});
+ updateCaseControls();
+}
+installZeroAndPresets();
+</script><script>function correctedSummary(result){
+ const groups=Object.values(result.buckets).filter(g=>g.inside>0),count=groups.reduce((n,g)=>n+g.inside,0);
+ if(!count)return {mean:NaN,max:NaN,min:NaN};
+ return {mean:groups.reduce((n,g)=>n+g.meanDiff*(g.inside/count),0),max:Math.max(...groups.map(g=>g.maxDiff)),min:Math.min(...groups.map(g=>g.minDiff))};
+}
+function renderSaveStats(){
+ for(let i=0;i<5;i++){
+  const current=i===activeCase?session:caseStates[i].session;
+  const stats=current&&!caseStale(i)?correctedSummary(current.result):{mean:NaN,max:NaN,min:NaN};
+  for(const key of ['mean','max','min']){const value=stats[key];document.getElementById(`save-${key}-${i}`).textContent=Number.isFinite(value)?(Math.abs(value)<.05?0:value).toFixed(1):'—';}
+ }
+}
+function installSaveStats(){
+ const table=document.querySelector('.case-inputs table'),saveRow=document.getElementById('saveCase0').closest('tr');
+ table.setAttribute('aria-label','ケース別の分類条件と補正後の高さ差（mm、設計外を除く）');
+ for(const [key,label] of [['mean','平均値'],['max','最大値'],['min','最小値']]){
+  const row=document.createElement('tr');row.className='save-stat-row';
+  const header=document.createElement('th');header.scope='row';header.textContent=label+' (mm)';header.title='補正後の設計面との高さ差・設計外を除く';row.append(header);
+  for(let i=0;i<5;i++){const cell=document.createElement('td');cell.id=`save-${key}-${i}`;cell.textContent='—';row.append(cell);}saveRow.before(row);
+ }
+ const controls=updateCaseControls;updateCaseControls=function(){controls();renderSaveStats();};renderSaveStats();
+}
+installSaveStats();
+</script><script>function gridEnabled(){return document.getElementById('heatGeometry')?.value==='grid';}
+let gridTinCache=null,gridElevation=null,gridSourceRef=null;
+function currentGrid(){
+ const cells=session?.result.grid||sourceGrid;
+ if(!cells?.length)return [];
+ const needsSourceUpdate=previewTin!==gridTinCache||gridSourceRef!==cells;
+ if(previewTin!==gridTinCache){gridTinCache=previewTin;gridElevation=previewTin?heatCore.buildTinIndex(previewTin):null;}
+ // Re-evaluate original preview cells after a design file is loaded/replaced.
+ if(!session&&needsSourceUpdate)for(const p of cells){p.designZ=gridElevation?gridElevation(p.x,p.y):NaN;p.normalInv=gridElevation?gridElevation.normalInv:NaN;}
+ if(!session)gridSourceRef=cells;return cells;
+}
+function uploadGrid(view){
+ const gl=view.gl,old=view.layers.find(l=>l.type==='grid');if(old)gl.deleteBuffer(old.buffer);view.layers=view.layers.filter(l=>l.type!=='grid');
+ const cells=currentGrid();view.gridCells=cells;if(!cells.length){document.getElementById('gridInfo').textContent='1m×1m・全点から最下値を集計';return;}
+ const data=new Float32Array(cells.length*36),corners=[[-.5,-.5],[.5,-.5],[.5,.5],[-.5,-.5],[.5,.5],[-.5,.5]];let at=0;
+ for(const p of cells){const color=heatColor((p.z-p.designZ)*p.normalInv*1000);for(const [dx,dy]of corners){data[at++]=(p.x+dx-view.center[0])/view.size;data[at++]=(p.y+dy-view.center[1])/view.size;data[at++]=(p.z-view.center[2])/view.size;data.set(color,at);at+=3;}}
+ const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);view.layers.push({buffer,count:data.length/6,mode:gl.TRIANGLES,type:'grid'});view.requestDraw();
+ const total=session?.result.gridCount||sourceGridCount||cells.length;
+ document.getElementById('gridInfo').textContent=`1m×1m・最下値 ／ ${cells.length.toLocaleString()} / ${total.toLocaleString()}区画表示`;
+}
+function installGridUI(){
+ const rows=document.querySelector('.case-inputs tbody');const a=rows.children[2],b=rows.children[3];rows.insertBefore(b,a);
+ rows.children[1].querySelector('th').innerHTML='高いNG<br>補正下限';rows.children[2].querySelector('th').innerHTML='低いNG<br>補正上限';
+ for(let i=0;i<5;i++){document.getElementById(`case${i}-highAdjust`).setAttribute('aria-label',`ケース${i+1} 高いNG補正下限`);document.getElementById(`case${i}-lowAdjust`).setAttribute('aria-label',`ケース${i+1} 低いNG補正上限`);}
+ const properties=document.createElement('aside');properties.className='property-toolbar';properties.setAttribute('aria-label','3Dプロパティツールバー');properties.innerHTML='<h2>3Dプロパティ</h2><label class="grid-mode">ヒートマップ表示<select id="heatGeometry"><option value="grid" selected>グリッド（1m×1m・最下値）</option><option value="points">点群</option></select></label><small id="gridInfo">区画内の全点から最下値を集計します</small>';
+ document.querySelector('.viewer-panel').before(properties);
+ for(const selector of ['.case-switches','.history-top','.viewer-toolbar','.spec-tools'])properties.append(document.querySelector(selector));
+ const displaySettings=document.createElement('details');displaySettings.className='display-settings';displaySettings.innerHTML='<summary>表示設定（色・大きさ・Z倍率）</summary>';const displayToolbar=properties.querySelector('.viewer-toolbar');displayToolbar.before(displaySettings);displaySettings.append(displayToolbar);
+ const zeroButton=document.getElementById('viewZeroCase');zeroButton.textContent='ケース0';zeroButton.title='ケース0（補正なし）';zeroButton.setAttribute('aria-label','ケース0（補正なし）');
+ for(const [id,label] of [['specHigh','上限mm'],['specLow','下限mm']])document.getElementById(id).closest('label').firstChild.textContent=label;
+ for(let i=0;i<5;i++){const save=document.getElementById('saveCase'+i);save.textContent='保存';save.setAttribute('aria-label',`ケース${i+1} 点群保存`);}
+ const sima=document.createElement('details');sima.innerHTML='<summary>SIMA点・点名の設定</summary>';sima.append(document.querySelector('.sima-tools'));properties.append(sima);
+ properties.append(document.getElementById('measureResults'));
+ const legend=document.createElement('div');legend.className='chart-side-legend';legend.innerHTML='<strong>分類</strong><span><i class="legend-high"></i>高いNG</span><span><i class="legend-ok"></i>OK</span><span><i class="legend-low"></i>低いNG</span>';
+ const wrap=document.createElement('div');wrap.className='chart-with-legend';const canvas=document.getElementById('beforeChart');canvas.before(wrap);wrap.append(canvas,legend);
+ const update=PointoffViewer.prototype.update;PointoffViewer.prototype.update=function(...args){update.apply(this,args);uploadGrid(this);};
+ const colors=PointoffViewer.prototype.updateCloudColors;PointoffViewer.prototype.updateCloudColors=function(){colors.call(this);uploadGrid(this);};
+ const pick=PointoffViewer.prototype.pick;PointoffViewer.prototype.pick=function(x,y){
+  if(!gridEnabled()||!document.getElementById('showCloud').checked)return pick.call(this,x,y);
+  if(measureEnabled&&document.getElementById('showSima').checked){let nearest=null,distance=9;for(const p of simaPoints){const q=this.project(p),d=Math.hypot(q.x-x,q.y-y);if(d<distance&&Math.abs(q.depth)<=10*this.zScale){nearest=p;distance=d;}}if(nearest)return {...nearest,kind:'SIMA '+nearest.name};}
+  const a=this.unproject(x,y,0),b=this.unproject(x,y,1),dz=b.z-a.z;if(Math.abs(dz)<1e-12)return null;let hit=null,depth=-Infinity;
+  for(const p of this.gridCells||[]){const t=(p.z-a.z)/dz,q={x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,z:p.z,kind:'1mグリッド（最下値）'};if(q.x<p.x-.5||q.x>p.x+.5||q.y<p.y-.5||q.y>p.y+.5)continue;const d=this.project(q).depth;if(Math.abs(d)<=10*this.zScale&&d>depth){hit=q;depth=d;}}
+  return hit;
+ };
+ const legendUpdate=updateHeatLegend;updateHeatLegend=function(){legendUpdate();if(gridEnabled())document.getElementById('heatLegend').hidden=false;};
+ document.getElementById('heatGeometry').onchange=()=>{clearMeasurement();viewer.selected=null;viewer.pivot=null;viewer.describeSelection();updateHeatLegend();viewer.updateCloudColors();};
+ updateHeatLegend();refreshViewer();
+}
+installGridUI();
+</script></body></html>

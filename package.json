@@ -1,0 +1,9 @@
+{
+  "name": "pointoff2",
+  "version": "0.0.0",
+  "private": true,
+  "description": "LandXML/LAS point cloud comparison and as-built heatmap viewer",
+  "scripts": {
+    "test": "node tools/check-syntax.mjs && node tests/regression.mjs && node tests/bulk-folders.mjs"
+  }
+}

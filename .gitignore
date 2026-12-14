@@ -1,0 +1,23 @@
+# Distribution archives and manually extracted copies
+/*.zip
+/pointoff_*/
+
+# Generated checks and local machine state
+/syntax-check.js
+/.codex/
+/.agents/
+/node_modules/
+/.env
+/.env.*
+__pycache__/
+*.pyc
+
+# Project data: keep only the synthetic regression fixture
+*.las
+*.laz
+!tests/sample.las
+
+# Historical source generators; current application is maintained directly
+/tools/build-large.py
+/tools/large-grid.js
+/tools/github_repo_setup.py

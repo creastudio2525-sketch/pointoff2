@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "points": 300000000,
+  "logicalLASBytes": 6000000227,
+  "fixture": "lazy synthetic LAS, all records processed; not a real disk LAS benchmark",
+  "seconds": 27.565,
+  "reads": 717,
+  "maxRead": 8388600,
+  "peakRSS": 147271680,
+  "displayPoints": 50000,
+  "gridCells": 10000,
+  "heatMM": -100
+}

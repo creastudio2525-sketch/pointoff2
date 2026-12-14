@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><pre id="results">Running</pre><iframe src="before-large.html" style="width:1280px;height:720px"></iframe><iframe src="../pointoff/" style="width:1280px;height:720px"></iframe><script>
+const frames=[...document.querySelectorAll('iframe')];let loaded=0;
+for(const f of frames)f.onload=()=>{if(++loaded<2)return;const values=frames.map(f=>{const w=f.contentWindow,d=w.document;return ['rotationPin','heatUndo'].map(id=>{const e=d.getElementById(id),s=w.getComputedStyle(e),r=e.getBoundingClientRect();return {id,width:s.width,height:s.height,radius:s.borderRadius,before:w.getComputedStyle(e,'::before').display,top:r.top,rectHeight:r.height};});});document.getElementById('results').textContent=JSON.stringify(values,null,2)+'\nSame: '+(JSON.stringify(values[0])===JSON.stringify(values[1]));};
+</script>
